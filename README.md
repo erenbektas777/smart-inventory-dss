@@ -61,7 +61,7 @@ End-to-end Industrial Engineering & Data Science portfolio project combining **d
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/smart-inventory-dss.git
+git clone https://github.com/erenbektas777/smart-inventory-dss.git
 cd smart-inventory-dss
 ```
 
