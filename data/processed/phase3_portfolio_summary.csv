@@ -1,0 +1,3 @@
+policy,total_cost,holding_cost,stockout_cost,ordering_cost,avg_fill_rate_pct,avg_stockout_day_rate_pct,avg_on_hand_units,cost_savings,cost_reduction_pct
+Static Baseline,422984.71,9415.86,367146.08,46422.75,92.95,3.13,162.24,0.0,0.0
+SmartStock AI,355115.43,9211.09,282465.58,63438.75,94.95,2.39,161.76,67869.28,16.05
