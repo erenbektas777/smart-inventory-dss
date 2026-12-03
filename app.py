@@ -99,12 +99,7 @@ def _style_plotly(fig: go.Figure, height: int = 390) -> go.Figure:
 @st.cache_data
 def load_dashboard_data() -> dict[str, pd.DataFrame]:
     """Load precomputed Phase 1–4 outputs from data/processed."""
-    clean_sales = pd.read_csv(PROCESSED_DIR / "clean_sales.csv")
-    sku_catalog = pd.read_csv(RAW_DIR / "sku_catalog.csv")
-    panel_df = build_complete_daily_panel(clean_sales, sku_catalog)
     return {
-        "panel_df": panel_df,
-        "sku_catalog": sku_catalog,
         "abc_xyz": pd.read_csv(PROCESSED_DIR / "abc_xyz_results.csv"),
         "model_comp": pd.read_csv(PROCESSED_DIR / "phase2_model_comparison.csv"),
         "test_preds": pd.read_csv(PROCESSED_DIR / "phase2_test_predictions.csv"),
@@ -116,6 +111,119 @@ def load_dashboard_data() -> dict[str, pd.DataFrame]:
         "future_daily": pd.read_csv(PROCESSED_DIR / "phase4_future_forecast_daily.csv"),
         "future_action_plan": pd.read_csv(PROCESSED_DIR / "phase4_future_action_plan.csv"),
     }
+
+
+@st.cache_data
+def load_demo_panel() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Lazy-load full 36.5k-row panel only when user changes forward forecast horizon/promo."""
+    clean_sales = pd.read_csv(PROCESSED_DIR / "clean_sales.csv")
+    sku_catalog = pd.read_csv(RAW_DIR / "sku_catalog.csv")
+    return build_complete_daily_panel(clean_sales, sku_catalog), sku_catalog
+
+
+@st.cache_data
+def _cached_future_forecast(
+    data_key: str,
+    horizon_days: int,
+    promo_flag: int,
+    _panel_df: pd.DataFrame,
+    _sku_catalog: pd.DataFrame,
+    _policies_df: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    return forecast_future_horizon(
+        panel_df=_panel_df,
+        sku_catalog=_sku_catalog,
+        policies_df=_policies_df,
+        horizon_days=horizon_days,
+        promo_plan_flag=promo_flag,
+    )
+
+
+@st.cache_data
+def _cached_whatif_sim(
+    data_key: str,
+    sku_id: str,
+    sl_pct: int,
+    lt_shock: float,
+    demand_mult: float,
+    fixed_order_cost: int,
+    _sku_policy: dict,
+    _sku_demand: tuple[float, ...],
+) -> tuple[float, float, dict, dict]:
+    demand_arr = pd.Series(_sku_demand, dtype=float).to_numpy() * demand_mult
+    adj_mean = float(_sku_policy["train_mean_demand"]) * demand_mult
+    adj_std = float(_sku_policy["train_std_demand"]) * demand_mult
+    adj_lt = float(_sku_policy["lead_time_mean_days"]) + lt_shock
+    adj_lt_std = float(_sku_policy["lead_time_std_days"])
+    adj_sl = sl_pct / 100.0
+
+    new_ss = calculate_safety_stock(adj_mean, adj_std, adj_lt, adj_lt_std, adj_sl)
+    new_rop = adj_mean * adj_lt + new_ss
+    new_s = new_rop + float(_sku_policy["smart_cycle_days"]) * adj_mean
+
+    base_sim = simulate_sku_policy(
+        demand_series=demand_arr,
+        lead_time_mean=adj_lt,
+        lead_time_std=adj_lt_std,
+        rop=float(_sku_policy["static_rop"]),
+        order_up_to=float(_sku_policy["static_order_up_to"]),
+        unit_price=float(_sku_policy["unit_price"]),
+        unit_cost=float(_sku_policy["unit_cost"]),
+        holding_cost_rate=float(_sku_policy["holding_cost_rate"]),
+        stockout_penalty_rate=float(_sku_policy["stockout_penalty_rate"]),
+        fixed_order_cost=float(fixed_order_cost),
+        n_simulations=50,
+        seed=42,
+    )
+    custom_sim = simulate_sku_policy(
+        demand_series=demand_arr,
+        lead_time_mean=adj_lt,
+        lead_time_std=adj_lt_std,
+        rop=new_rop,
+        order_up_to=new_s,
+        unit_price=float(_sku_policy["unit_price"]),
+        unit_cost=float(_sku_policy["unit_cost"]),
+        holding_cost_rate=float(_sku_policy["holding_cost_rate"]),
+        stockout_penalty_rate=float(_sku_policy["stockout_penalty_rate"]),
+        fixed_order_cost=float(fixed_order_cost),
+        n_simulations=50,
+        seed=42,
+        return_sample_trajectory=True,
+    )
+    return new_ss, new_rop, base_sim, custom_sim
+
+
+@st.cache_data
+def _cached_milp_opt(
+    data_key: str,
+    budget_pct: int,
+    moq_val: int,
+    _policies_df: pd.DataFrame,
+) -> dict:
+    return optimize_budget_constrained_orders(
+        policies_df=_policies_df,
+        budget_ratio=budget_pct / 100.0,
+        default_moq=moq_val,
+    )
+
+
+@st.cache_data
+def _cached_assistant_answer(
+    data_key: str,
+    query: str,
+    _policies_df: pd.DataFrame,
+    _sim_df: pd.DataFrame,
+    _portfolio_df: pd.DataFrame,
+    _forecast_df: pd.DataFrame,
+) -> dict:
+    return answer_operations_question(
+        question=query,
+        policies_df=_policies_df,
+        sim_df=_sim_df,
+        portfolio_summary_df=_portfolio_df,
+        forecast_summary_df=_forecast_df,
+        use_llm=True,
+    )
 
 
 @st.cache_data
@@ -222,8 +330,10 @@ def main() -> None:
                 "map your columns, and click **Run Live Analysis**."
             )
             data = load_dashboard_data()
+            data_key = "demo"
         else:
             data = custom_data
+            data_key = f"custom_{data['n_skus']}_{data['n_days']}_{data['cleaning_report']['clean_rows']}"
             st.info(
                 f"**Active Custom Dataset:** {data['n_skus']} SKUs | {data['n_days']} calendar days | "
                 f"{data['test_days']}-day temporal holdout | "
@@ -231,6 +341,7 @@ def main() -> None:
             )
     else:
         data = load_dashboard_data()
+        data_key = "demo"
     policies_df = data["policies"]
     sim_df = data["sim_results"]
     portfolio_df = data["portfolio_summary"]
@@ -363,13 +474,19 @@ def main() -> None:
             action_plan = data["future_action_plan"].copy()
         else:
             with st.spinner(f"Forecasting next {horizon_days} days across all SKUs..."):
-                future_daily, action_plan = forecast_future_horizon(
-                    panel_df=data["panel_df"],
-                    sku_catalog=data["sku_catalog"],
-                    policies_df=policies_df,
+                if "panel_df" in data and "sku_catalog" in data:
+                    p_df, cat_df = data["panel_df"], data["sku_catalog"]
+                else:
+                    p_df, cat_df = load_demo_panel()
+                future_daily, action_plan = _cached_future_forecast(
+                    data_key=data_key,
                     horizon_days=int(horizon_days),
-                    promo_plan_flag=1 if promo_plan else 0,
+                    promo_flag=1 if promo_plan else 0,
+                    _panel_df=p_df,
+                    _sku_catalog=cat_df,
+                    _policies_df=policies_df,
                 )
+                action_plan = action_plan.copy()
 
         sel_plan_row = action_plan[action_plan["sku_id"] == selected_sku_id].iloc[0]
         override_stock = fc3.number_input(
@@ -400,7 +517,7 @@ def main() -> None:
         fk4.metric("Estimated Order Spend", f"{action_plan['estimated_order_cost'].sum():,.0f}")
 
         # Seamless History (Last 30d) -> Future Forecast Plot
-        hist_sku = data["panel_df"][data["panel_df"]["sku_id"] == selected_sku_id].sort_values("date").tail(30).copy()
+        hist_sku = data["test_preds"][data["test_preds"]["sku_id"] == selected_sku_id].sort_values("date").tail(30).copy()
         hist_sku["date_str"] = pd.to_datetime(hist_sku["date"]).dt.strftime("%Y-%m-%d")
         fut_sku = future_daily[future_daily["sku_id"] == selected_sku_id].sort_values("date").copy()
 
@@ -573,44 +690,15 @@ def main() -> None:
         demand_mult = s3.slider("Demand Shock Multiplier", 0.70, 1.50, 1.00, step=0.05)
         fixed_order_cost = s4.slider("Fixed Order Cost", 50, 500, 150, step=25)
 
-        adj_mean = float(sku_policy["train_mean_demand"]) * demand_mult
-        adj_std = float(sku_policy["train_std_demand"]) * demand_mult
-        adj_lt = float(sku_policy["lead_time_mean_days"]) + lt_shock
-        adj_lt_std = float(sku_policy["lead_time_std_days"])
-        adj_sl = sl_pct / 100.0
-
-        new_ss = calculate_safety_stock(adj_mean, adj_std, adj_lt, adj_lt_std, adj_sl)
-        new_rop = adj_mean * adj_lt + new_ss
-        new_s = new_rop + float(sku_policy["smart_cycle_days"]) * adj_mean
-
-        base_sim = simulate_sku_policy(
-            demand_series=sku_demand * demand_mult,
-            lead_time_mean=adj_lt,
-            lead_time_std=adj_lt_std,
-            rop=float(sku_policy["static_rop"]),
-            order_up_to=float(sku_policy["static_order_up_to"]),
-            unit_price=float(sku_policy["unit_price"]),
-            unit_cost=float(sku_policy["unit_cost"]),
-            holding_cost_rate=float(sku_policy["holding_cost_rate"]),
-            stockout_penalty_rate=float(sku_policy["stockout_penalty_rate"]),
-            fixed_order_cost=float(fixed_order_cost),
-            n_simulations=50,
-            seed=42,
-        )
-        custom_sim = simulate_sku_policy(
-            demand_series=sku_demand * demand_mult,
-            lead_time_mean=adj_lt,
-            lead_time_std=adj_lt_std,
-            rop=new_rop,
-            order_up_to=new_s,
-            unit_price=float(sku_policy["unit_price"]),
-            unit_cost=float(sku_policy["unit_cost"]),
-            holding_cost_rate=float(sku_policy["holding_cost_rate"]),
-            stockout_penalty_rate=float(sku_policy["stockout_penalty_rate"]),
-            fixed_order_cost=float(fixed_order_cost),
-            n_simulations=50,
-            seed=42,
-            return_sample_trajectory=True,
+        new_ss, new_rop, base_sim, custom_sim = _cached_whatif_sim(
+            data_key=data_key,
+            sku_id=selected_sku_id,
+            sl_pct=int(sl_pct),
+            lt_shock=float(lt_shock),
+            demand_mult=float(demand_mult),
+            fixed_order_cost=int(fixed_order_cost),
+            _sku_policy=sku_policy.to_dict(),
+            _sku_demand=tuple(float(x) for x in sku_demand),
         )
 
         m1, m2, m3, m4 = st.columns(4)
@@ -681,13 +769,13 @@ def main() -> None:
         )
 
         if user_query:
-            resp = answer_operations_question(
-                question=user_query,
-                policies_df=policies_df,
-                sim_df=sim_df,
-                portfolio_summary_df=portfolio_df,
-                forecast_summary_df=data["forecast_summary"],
-                use_llm=True,
+            resp = _cached_assistant_answer(
+                data_key=data_key,
+                query=user_query,
+                _policies_df=policies_df,
+                _sim_df=sim_df,
+                _portfolio_df=portfolio_df,
+                _forecast_df=data["forecast_summary"],
             )
             st.markdown(resp["answer"])
             st.caption(f"Intent: `{resp['intent']}` | Mode: `{resp['mode']}`")
@@ -710,10 +798,11 @@ def main() -> None:
         budget_pct = b_col1.slider("Available Purchasing Budget (% of Unconstrained Need)", 40, 100, 75, step=5)
         moq_val = b_col2.slider("Supplier MOQ (Minimum Order Qty)", 1, 48, 12, step=1)
 
-        opt_res = optimize_budget_constrained_orders(
-            policies_df=policies_df,
-            budget_ratio=budget_pct / 100.0,
-            default_moq=moq_val,
+        opt_res = _cached_milp_opt(
+            data_key=data_key,
+            budget_pct=int(budget_pct),
+            moq_val=int(moq_val),
+            _policies_df=policies_df,
         )
 
         k1, k2, k3, k4 = st.columns(4)
