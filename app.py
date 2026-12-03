@@ -20,10 +20,78 @@ PROCESSED_DIR = BASE_DIR / "data" / "processed"
 RAW_DIR = BASE_DIR / "data" / "raw"
 
 st.set_page_config(
-    page_title="SmartStock AI — Inventory Decision Support",
+    page_title="SmartStock AI",
     page_icon="📦",
     layout="wide",
 )
+
+
+def _apply_minimal_dark_theme() -> None:
+    """Inject restrained, Linear/Vercel-inspired dark mode CSS."""
+    st.markdown(
+        """
+        <style>
+        .block-container {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        [data-testid="stSidebar"] {
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        [data-testid="stMetric"] {
+            background-color: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 14px 18px;
+        }
+        [data-testid="stMetricLabel"] {
+            color: #9CA3AF;
+            font-size: 0.84rem;
+        }
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .stTabs [data-baseweb="tab"] {
+            color: #9CA3AF;
+            padding-top: 0.5rem;
+            padding-bottom: 0.6rem;
+        }
+        .stTabs [aria-selected="true"] {
+            color: #F9FAFB !important;
+        }
+        .stButton > button {
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _style_plotly(fig: go.Figure, height: int = 390) -> go.Figure:
+    """Apply a cohesive, transparent minimalist dark layout to Plotly figures."""
+    fig.update_layout(
+        template="plotly_dark",
+        height=height,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#D1D5DB", size=12),
+        title_font=dict(color="#F9FAFB", size=15),
+        margin=dict(l=12, r=12, t=52, b=16),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1,
+            bgcolor="rgba(0,0,0,0)",
+        ),
+        xaxis=dict(gridcolor="rgba(255,255,255,0.06)", zerolinecolor="rgba(255,255,255,0.08)"),
+        yaxis=dict(gridcolor="rgba(255,255,255,0.06)", zerolinecolor="rgba(255,255,255,0.08)"),
+    )
+    return fig
 
 
 @st.cache_data
@@ -124,7 +192,8 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
 
 
 def main() -> None:
-    """Render the 4-tab SmartStock AI Streamlit application."""
+    """Render the 5-tab SmartStock AI Streamlit application."""
+    _apply_minimal_dark_theme()
     st.title("SmartStock AI")
 
     st.sidebar.header("Data Source")
@@ -228,8 +297,13 @@ def main() -> None:
             barmode="stack",
             text_auto=".2s",
             title="60-Day Simulated Cost Components",
+            color_discrete_map={
+                "holding_cost": "#38BDF8",
+                "stockout_cost": "#F87171",
+                "ordering_cost": "#FBBF24",
+            },
         )
-        st.plotly_chart(fig_cost, use_container_width=True)
+        st.plotly_chart(_style_plotly(fig_cost), use_container_width=True)
 
         col_left, col_right = st.columns(2)
         with col_left:
@@ -249,7 +323,19 @@ def main() -> None:
             top10 = sim_df.sort_values("cost_savings", ascending=False).head(10)[
                 ["sku_id", "sku_name", "abc_xyz_class", "cost_savings", "smart_fill_rate_pct"]
             ]
-            st.dataframe(top10, use_container_width=True, hide_index=True)
+            st.dataframe(
+                top10,
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "smart_fill_rate_pct": st.column_config.ProgressColumn(
+                        "Fill Rate (%)",
+                        format="%.1f%%",
+                        min_value=0,
+                        max_value=100,
+                    )
+                },
+            )
 
     # ------------------------------------------------------------------
     # TAB 2: DEMAND FORECASTING
@@ -281,22 +367,26 @@ def main() -> None:
                     mode="lines",
                     line=dict(width=0),
                     fill="tonexty",
-                    fillcolor="rgba(44, 160, 44, 0.16)",
+                    fillcolor="rgba(52, 211, 153, 0.14)",
                     name="P50–P95 Uncertainty Band",
                 )
             )
 
-        fig_fc.add_trace(go.Scatter(x=sku_preds["date"], y=sku_preds["units_sold"], mode="lines", name="Actual Demand"))
+        fig_fc.add_trace(
+            go.Scatter(x=sku_preds["date"], y=sku_preds["units_sold"], mode="lines", name="Actual Demand", line=dict(color="#38BDF8", width=2))
+        )
         fig_fc.add_trace(
             go.Scatter(
                 x=sku_preds["date"],
                 y=sku_preds["pred_ma7"],
                 mode="lines",
                 name="MA-7 Baseline",
-                line=dict(dash="dash"),
+                line=dict(color="#94A3B8", dash="dash", width=1.6),
             )
         )
-        fig_fc.add_trace(go.Scatter(x=sku_preds["date"], y=sku_preds["pred_ml"], mode="lines", name="ML (HistGBM)"))
+        fig_fc.add_trace(
+            go.Scatter(x=sku_preds["date"], y=sku_preds["pred_ml"], mode="lines", name="ML (HistGBM)", line=dict(color="#34D399", width=2))
+        )
         if "pred_champion" in sku_preds.columns:
             fig_fc.add_trace(
                 go.Scatter(
@@ -304,7 +394,7 @@ def main() -> None:
                     y=sku_preds["pred_champion"],
                     mode="lines",
                     name="Auto-Champion",
-                    line=dict(dash="dot", width=2.2),
+                    line=dict(color="#FBBF24", dash="dot", width=2.2),
                 )
             )
 
@@ -313,7 +403,7 @@ def main() -> None:
             xaxis_title="Date",
             yaxis_title="Daily Units Sold",
         )
-        st.plotly_chart(fig_fc, use_container_width=True)
+        st.plotly_chart(_style_plotly(fig_fc, height=410), use_container_width=True)
 
         st.subheader("Top 10 Permutation Feature Importances")
         top_imp = data["feat_imp"].head(10).sort_values("importance_mean", ascending=True)
@@ -323,8 +413,9 @@ def main() -> None:
             y="feature",
             orientation="h",
             title="Drivers of ML Demand Forecast Accuracy",
+            color_discrete_sequence=["#38BDF8"],
         )
-        st.plotly_chart(fig_imp, use_container_width=True)
+        st.plotly_chart(_style_plotly(fig_imp, height=360), use_container_width=True)
 
     # ------------------------------------------------------------------
     # TAB 3: WHAT-IF SCENARIO SIMULATOR
@@ -401,8 +492,10 @@ def main() -> None:
 
         traj = custom_sim["sample_trajectory"]
         fig_traj = go.Figure()
-        fig_traj.add_trace(go.Scatter(x=traj["day"], y=traj["on_hand"], mode="lines", name="On-Hand Inventory"))
-        fig_traj.add_hline(y=new_rop, line_dash="dash", line_color="orange", annotation_text=f"ROP ({new_rop:.0f})")
+        fig_traj.add_trace(
+            go.Scatter(x=traj["day"], y=traj["on_hand"], mode="lines", name="On-Hand Inventory", line=dict(color="#38BDF8", width=2))
+        )
+        fig_traj.add_hline(y=new_rop, line_dash="dash", line_color="#FBBF24", annotation_text=f"ROP ({new_rop:.0f})")
 
         stockout_days = [d for d, u in zip(traj["day"], traj["unmet"]) if u > 0]
         stockout_vals = [oh for oh, u in zip(traj["on_hand"], traj["unmet"]) if u > 0]
@@ -413,7 +506,7 @@ def main() -> None:
                     y=stockout_vals,
                     mode="markers",
                     name="Stockout Day",
-                    marker=dict(color="red", size=9),
+                    marker=dict(color="#F87171", size=9),
                 )
             )
         fig_traj.update_layout(
@@ -421,7 +514,7 @@ def main() -> None:
             xaxis_title="Simulation Day",
             yaxis_title="Units on Hand",
         )
-        st.plotly_chart(fig_traj, use_container_width=True)
+        st.plotly_chart(_style_plotly(fig_traj, height=390), use_container_width=True)
 
     # ------------------------------------------------------------------
     # TAB 4: AI OPERATIONS ASSISTANT
@@ -505,10 +598,26 @@ def main() -> None:
             color="Plan",
             barmode="group",
             title="Purchasing Capital Allocation by ABC Class",
+            color_discrete_map={
+                "unconstrained_spend": "#475569",
+                "optimized_spend": "#34D399",
+            },
         )
-        st.plotly_chart(fig_or, use_container_width=True)
+        st.plotly_chart(_style_plotly(fig_or, height=380), use_container_width=True)
 
-        st.dataframe(alloc_df.drop(columns=["abc_class"]), use_container_width=True, hide_index=True)
+        st.dataframe(
+            alloc_df.drop(columns=["abc_class"]),
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "fill_pct": st.column_config.ProgressColumn(
+                    "Order Fill (%)",
+                    format="%.1f%%",
+                    min_value=0,
+                    max_value=100,
+                )
+            },
+        )
         st.download_button(
             label="Download Optimized Purchase Order Plan (CSV)",
             data=alloc_df.drop(columns=["abc_class"]).to_csv(index=False).encode("utf-8"),
