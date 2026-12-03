@@ -428,13 +428,17 @@ def main() -> None:
     # TAB 4: AI OPERATIONS ASSISTANT
     # ------------------------------------------------------------------
     with tab4:
-        st.subheader("AI Operations Assistant (Grounded in Live Portfolio Data)")
+        st.subheader("AI Operations Assistant (Dual-Mode: Gemini Text-to-SQL + Local Analytics)")
+        st.caption(
+            "Works 100% offline for SKU, Category, ABC-XYZ Segment, MILP Budget, Risk & Forecast queries. "
+            "Set `GEMINI_API_KEY` to unlock free-form Text-to-SQL across all portfolio tables."
+        )
         q_cols = st.columns(4)
         quick_prompts = [
             "Which 5 SKUs are most at risk if lead time increases by 2 days?",
+            "If budget is 70%, which SKUs should we order?",
+            "Analyze AZ segment SKUs",
             "How much cost savings did SmartStock AI achieve?",
-            "Which SKUs have the highest stockout risk and urgent reorder points?",
-            "Summarize forecast accuracy and bias across the portfolio.",
         ]
         selected_quick = None
         for col, qp in zip(q_cols, quick_prompts):
@@ -457,6 +461,9 @@ def main() -> None:
             )
             st.markdown(resp["answer"])
             st.caption(f"Intent: `{resp['intent']}` | Mode: `{resp['mode']}`")
+            if resp.get("sql"):
+                with st.expander("View Generated SQL Query"):
+                    st.code(resp["sql"], language="sql")
             st.dataframe(resp["table"], use_container_width=True, hide_index=True)
 
     # ------------------------------------------------------------------

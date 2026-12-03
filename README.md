@@ -27,7 +27,7 @@ End-to-end Industrial Engineering & Data Science portfolio project combining **d
 - **Probabilistic Quantile Forecasting & Auto-Champion:** Trains `P50/P90/P95` quantile `HistGradientBoosting` models and automatically selects the lowest-MAE champion model per SKU on a leakage-free internal validation window.
 - **Stochastic `(s, S)` Policy & Monte Carlo Validation:** Computes ABC-XYZ tailored Safety Stock (accounting for both demand and lead-time uncertainty) and validates cost & fill-rate gains across 10,000 Common-Random-Numbers simulation trajectories.
 - **Budget & MOQ MILP Optimizer (Operations Research):** Uses `scipy.optimize.milp` to maximize protected stockout value under purchasing budget caps and supplier Minimum Order Quantities (MOQ).
-- **Grounded AI Operations Assistant:** Bilingual (English & Turkish) operations Q&A backed by live portfolio tables, with optional Gemini LLM narrative polishing.
+- **Grounded AI Operations Assistant (Dual-Mode: Gemini Text-to-SQL + Expanded Local Engine):** Bilingual (English & Turkish) operations Q&A supporting free-form read-only Text-to-SQL via Gemini (`GEMINI_API_KEY`) and 100% offline SKU, Category, ABC-XYZ Segment, MILP Budget, and Risk analytics.
 
 ---
 
