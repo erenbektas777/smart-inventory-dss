@@ -131,15 +131,6 @@ python3 -m src.validate_external_csv data/external/online_retail_top30_skus.csv
 pytest -v
 ```
 
----
-
-## Free Cloud Deployment (Streamlit Community Cloud)
-1. Push this repository to a public GitHub repository.
-2. Sign in to [share.streamlit.io](https://share.streamlit.io/) with GitHub and click **New app**.
-3. Select your repository, branch `main`, and main file path `app.py`, then click **Deploy!** (Streamlit automatically installs `requirements.txt` and serves your live public URL).
-
----
-
 ## Project Structure
 
 ```text
