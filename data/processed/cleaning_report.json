@@ -1,0 +1,9 @@
+{
+  "raw_rows": 36646,
+  "duplicates_removed": 146,
+  "invalid_sku_removed": 0,
+  "returns_removed": 110,
+  "missing_units_filled": 182,
+  "outliers_capped": 69,
+  "clean_rows": 36390
+}

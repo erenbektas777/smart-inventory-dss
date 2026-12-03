@@ -1,0 +1,51 @@
+sku_id,sku_name,category,unit_price,unit_cost,holding_cost_rate,stockout_penalty_rate,lead_time_mean_days,lead_time_std_days,shelf_life_days
+SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,37.34,26.82,0.32,0.45,1.5,0.5,7
+SKU-1002,Greek Yogurt 500g,Fresh & Dairy,46.56,32.26,0.32,0.45,1.5,0.5,7
+SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,66.53,44.69,0.32,0.45,1.5,0.5,7
+SKU-1004,Sourdough Bread 400g,Fresh & Dairy,91.53,67.68,0.32,0.45,1.5,0.5,7
+SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,104.06,70.28,0.32,0.45,1.5,0.5,7
+SKU-1006,Avocado Hass 2pk,Fresh & Dairy,61.81,45.89,0.32,0.45,1.5,0.5,7
+SKU-1007,Baby Spinach 200g,Fresh & Dairy,89.84,68.44,0.32,0.45,1.5,0.5,7
+SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,43.99,34.27,0.32,0.45,1.5,0.5,7
+SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,99.76,69.19,0.32,0.45,1.5,0.5,7
+SKU-1010,Artisan Butter 250g,Fresh & Dairy,91.99,62.42,0.32,0.45,1.5,0.5,7
+SKU-1011,Sparkling Mineral Water 6pk,Beverages,53.34,34.16,0.22,0.35,2.5,0.8,180
+SKU-1012,Cold Brew Coffee 250ml,Beverages,28.76,20.25,0.22,0.35,2.5,0.8,180
+SKU-1013,Sugar-Free Cola 1.5L,Beverages,69.47,45.44,0.22,0.35,2.5,0.8,180
+SKU-1014,Matcha Green Tea 12pk,Beverages,61.52,37.71,0.22,0.35,2.5,0.8,180
+SKU-1015,Oat Milk Barista 1L,Beverages,66.87,42.96,0.22,0.35,2.5,0.8,180
+SKU-1016,Electrolyte Sports Drink 500ml,Beverages,61.06,41.36,0.22,0.35,2.5,0.8,180
+SKU-1017,Kombucha Ginger 330ml,Beverages,20.37,13.42,0.22,0.35,2.5,0.8,180
+SKU-1018,Specialty Roast Beans 500g,Beverages,34.52,22.88,0.22,0.35,2.5,0.8,180
+SKU-1019,Tonic Water 4pk,Beverages,83.71,57.53,0.22,0.35,2.5,0.8,180
+SKU-1020,Almond Milk Unsweetened 1L,Beverages,22.49,15.31,0.22,0.35,2.5,0.8,180
+SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,74.04,49.16,0.18,0.3,3.5,1.0,365
+SKU-1022,Jasmine Rice 2kg,Pantry Staples,113.55,73.59,0.18,0.3,3.5,1.0,365
+SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,129.65,90.39,0.18,0.3,3.5,1.0,365
+SKU-1024,Red Lentils 1kg,Pantry Staples,152.1,110.77,0.18,0.3,3.5,1.0,365
+SKU-1025,Crushed Tomatoes 400g,Pantry Staples,33.41,24.67,0.18,0.3,3.5,1.0,365
+SKU-1026,Chickpeas Organic 800g,Pantry Staples,138.35,95.46,0.18,0.3,3.5,1.0,365
+SKU-1027,Raw Flower Honey 450g,Pantry Staples,54.19,37.11,0.18,0.3,3.5,1.0,365
+SKU-1028,Sea Salt Grinder 200g,Pantry Staples,52.85,34.85,0.18,0.3,3.5,1.0,365
+SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,96.92,67.89,0.18,0.3,3.5,1.0,365
+SKU-1030,Rolled Oats 1kg,Pantry Staples,75.23,50.26,0.18,0.3,3.5,1.0,365
+SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,52.56,35.0,0.2,0.32,3.0,0.9,240
+SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,30.62,16.11,0.2,0.32,3.0,0.9,240
+SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,101.77,57.81,0.2,0.32,3.0,0.9,240
+SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,43.93,23.06,0.2,0.32,3.0,0.9,240
+SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,90.09,50.93,0.2,0.32,3.0,0.9,240
+SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,60.44,38.47,0.2,0.32,3.0,0.9,240
+SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,28.68,15.36,0.2,0.32,3.0,0.9,240
+SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,61.02,39.52,0.2,0.32,3.0,0.9,240
+SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,47.54,27.92,0.2,0.32,3.0,0.9,240
+SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,35.91,19.5,0.2,0.32,3.0,0.9,240
+SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,208.08,109.8,0.15,0.28,4.5,1.2,730
+SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,137.9,74.93,0.15,0.28,4.5,1.2,730
+SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,170.58,92.03,0.15,0.28,4.5,1.2,730
+SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,63.16,36.59,0.15,0.28,4.5,1.2,730
+SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,53.95,30.54,0.15,0.28,4.5,1.2,730
+SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,115.92,72.5,0.15,0.28,4.5,1.2,730
+SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,67.23,36.98,0.15,0.28,4.5,1.2,730
+SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,81.68,40.25,0.15,0.28,4.5,1.2,730
+SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,169.93,100.43,0.15,0.28,4.5,1.2,730
+SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,172.05,111.17,0.15,0.28,4.5,1.2,730
