@@ -11,6 +11,8 @@ import streamlit as st
 
 from src.assistant.ops_assistant import answer_operations_question
 from src.data.custom_upload import adapt_uploaded_csv, auto_detect_columns, run_custom_pipeline
+from src.forecasting.features import build_complete_daily_panel
+from src.forecasting.future import forecast_future_horizon
 from src.inventory.budget_optimizer import optimize_budget_constrained_orders
 from src.inventory.policy import calculate_safety_stock
 from src.inventory.simulator import simulate_sku_policy
@@ -96,8 +98,13 @@ def _style_plotly(fig: go.Figure, height: int = 390) -> go.Figure:
 
 @st.cache_data
 def load_dashboard_data() -> dict[str, pd.DataFrame]:
-    """Load precomputed Phase 1–3 outputs from data/processed."""
+    """Load precomputed Phase 1–4 outputs from data/processed."""
+    clean_sales = pd.read_csv(PROCESSED_DIR / "clean_sales.csv")
+    sku_catalog = pd.read_csv(RAW_DIR / "sku_catalog.csv")
+    panel_df = build_complete_daily_panel(clean_sales, sku_catalog)
     return {
+        "panel_df": panel_df,
+        "sku_catalog": sku_catalog,
         "abc_xyz": pd.read_csv(PROCESSED_DIR / "abc_xyz_results.csv"),
         "model_comp": pd.read_csv(PROCESSED_DIR / "phase2_model_comparison.csv"),
         "test_preds": pd.read_csv(PROCESSED_DIR / "phase2_test_predictions.csv"),
@@ -106,6 +113,8 @@ def load_dashboard_data() -> dict[str, pd.DataFrame]:
         "policies": pd.read_csv(PROCESSED_DIR / "phase3_inventory_policies.csv"),
         "sim_results": pd.read_csv(PROCESSED_DIR / "phase3_simulation_results.csv"),
         "portfolio_summary": pd.read_csv(PROCESSED_DIR / "phase3_portfolio_summary.csv"),
+        "future_daily": pd.read_csv(PROCESSED_DIR / "phase4_future_forecast_daily.csv"),
+        "future_action_plan": pd.read_csv(PROCESSED_DIR / "phase4_future_action_plan.csv"),
     }
 
 
@@ -154,6 +163,7 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
             cat_col = st.selectbox("Category", opt_cols, index=_idx(opt_cols, guessed["category"]))
             promo_col = st.selectbox("Promo Flag (0/1)", opt_cols, index=_idx(opt_cols, guessed["promo_flag"]))
             cost_col = st.selectbox("Unit Cost", opt_cols, index=_idx(opt_cols, guessed["unit_cost"]))
+            stock_col = st.selectbox("Current Stock (On-Hand)", opt_cols, index=_idx(opt_cols, guessed["current_stock"]))
             default_margin = st.slider("Default Gross Margin (%)", 10, 60, 30) / 100.0
             default_lt = st.slider("Default Lead Time (days)", 1.0, 10.0, 3.0, step=0.5)
 
@@ -166,6 +176,7 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
             "category": None if cat_col == "(None)" else cat_col,
             "promo_flag": None if promo_col == "(None)" else promo_col,
             "unit_cost": None if cost_col == "(None)" else cost_col,
+            "current_stock": None if stock_col == "(None)" else stock_col,
         }
 
         if st.sidebar.button("Run Live Analysis", type="primary", use_container_width=True):
@@ -250,13 +261,14 @@ def main() -> None:
     selected_label = st.sidebar.selectbox("Inspect SKU", sku_options)
     selected_sku_id = selected_label.split(" — ")[0]
 
-    tab1, tab2, tab3, tab4, tab5 = st.tabs(
+    tab1, tab_future, tab2, tab3, tab5, tab4 = st.tabs(
         [
             "Executive Overview",
-            "Demand Forecasting",
-            "What-If Scenario Simulator",
-            "AI Operations Assistant",
-            "Budget & MOQ Optimizer (OR)",
+            "Future Forecast & Orders",
+            "Backtest & Accuracy",
+            "What-If Simulator",
+            "Budget & MOQ (OR)",
+            "AI Assistant",
         ]
     )
 
@@ -338,7 +350,133 @@ def main() -> None:
             )
 
     # ------------------------------------------------------------------
-    # TAB 2: DEMAND FORECASTING
+    # TAB 2: FUTURE FORECAST & PRODUCTION ORDERS
+    # ------------------------------------------------------------------
+    with tab_future:
+        st.subheader("Production Forward Forecast & Purchase Order Plan")
+        fc1, fc2, fc3 = st.columns([1, 1, 1.2])
+        horizon_days = fc1.selectbox("Forecast Horizon (Days)", [14, 30, 60], index=1)
+        promo_plan = fc2.checkbox("Upcoming Promo Campaign", value=False)
+
+        if horizon_days == 30 and not promo_plan and "future_daily" in data and "future_action_plan" in data:
+            future_daily = data["future_daily"].copy()
+            action_plan = data["future_action_plan"].copy()
+        else:
+            with st.spinner(f"Forecasting next {horizon_days} days across all SKUs..."):
+                future_daily, action_plan = forecast_future_horizon(
+                    panel_df=data["panel_df"],
+                    sku_catalog=data["sku_catalog"],
+                    policies_df=policies_df,
+                    horizon_days=int(horizon_days),
+                    promo_plan_flag=1 if promo_plan else 0,
+                )
+
+        sel_plan_row = action_plan[action_plan["sku_id"] == selected_sku_id].iloc[0]
+        override_stock = fc3.number_input(
+            f"Override {selected_sku_id} Current Stock",
+            min_value=0.0,
+            value=float(sel_plan_row["current_stock"]),
+            step=5.0,
+        )
+        if abs(override_stock - float(sel_plan_row["current_stock"])) > 1e-6:
+            idx_sel = action_plan.index[action_plan["sku_id"] == selected_sku_id][0]
+            rop_v = float(action_plan.loc[idx_sel, "smart_rop"])
+            s_v = float(action_plan.loc[idx_sel, "smart_order_up_to"])
+            avg_d_v = float(action_plan.loc[idx_sel, "avg_future_daily_demand"])
+            u_cost_v = float(action_plan.loc[idx_sel, "unit_cost"])
+            new_qty = int(max(0, round(s_v - override_stock))) if override_stock <= rop_v else 0
+            action_plan.loc[idx_sel, "current_stock"] = round(override_stock, 1)
+            action_plan.loc[idx_sel, "days_of_supply"] = round(override_stock / avg_d_v, 1) if avg_d_v > 0 else 999.0
+            action_plan.loc[idx_sel, "recommended_order_qty"] = new_qty
+            action_plan.loc[idx_sel, "estimated_order_cost"] = round(new_qty * u_cost_v, 2)
+            action_plan.loc[idx_sel, "order_priority"] = (
+                "URGENT" if override_stock <= rop_v else ("Order Soon" if override_stock <= rop_v * 1.25 else "Healthy")
+            )
+
+        fk1, fk2, fk3, fk4 = st.columns(4)
+        fk1.metric(f"Forecasted Demand ({horizon_days}d)", f"{action_plan['horizon_forecast_units'].sum():,.0f} units")
+        fk2.metric("Urgent SKUs to Order", f"{int((action_plan['order_priority'] == 'URGENT').sum())} SKUs")
+        fk3.metric("Total Recommended Units", f"{action_plan['recommended_order_qty'].sum():,.0f} units")
+        fk4.metric("Estimated Order Spend", f"{action_plan['estimated_order_cost'].sum():,.0f}")
+
+        # Seamless History (Last 30d) -> Future Forecast Plot
+        hist_sku = data["panel_df"][data["panel_df"]["sku_id"] == selected_sku_id].sort_values("date").tail(30).copy()
+        hist_sku["date_str"] = pd.to_datetime(hist_sku["date"]).dt.strftime("%Y-%m-%d")
+        fut_sku = future_daily[future_daily["sku_id"] == selected_sku_id].sort_values("date").copy()
+
+        fig_fut = go.Figure()
+        fig_fut.add_trace(
+            go.Scatter(
+                x=fut_sku["date"],
+                y=fut_sku["pred_q95"],
+                mode="lines",
+                line=dict(width=0),
+                showlegend=False,
+                hoverinfo="skip",
+            )
+        )
+        fig_fut.add_trace(
+            go.Scatter(
+                x=fut_sku["date"],
+                y=fut_sku["pred_q50"],
+                mode="lines",
+                line=dict(width=0),
+                fill="tonexty",
+                fillcolor="rgba(52, 211, 153, 0.14)",
+                name="Future P50–P95 Band",
+            )
+        )
+        fig_fut.add_trace(
+            go.Scatter(
+                x=hist_sku["date_str"],
+                y=hist_sku["units_sold"],
+                mode="lines",
+                name="Recent Actuals (Last 30d)",
+                line=dict(color="#38BDF8", width=2),
+            )
+        )
+        fig_fut.add_trace(
+            go.Scatter(
+                x=fut_sku["date"],
+                y=fut_sku["forecast_units"],
+                mode="lines",
+                name=f"Forward Forecast (Next {horizon_days}d)",
+                line=dict(color="#34D399", width=2.3),
+            )
+        )
+        if not fut_sku.empty:
+            fig_fut.add_vline(x=fut_sku["date"].iloc[0], line_dash="dash", line_color="#94A3B8")
+
+        fig_fut.update_layout(
+            title=f"History -> Forward Forecast — {selected_label}",
+            xaxis_title="Date",
+            yaxis_title="Daily Units",
+        )
+        st.plotly_chart(_style_plotly(fig_fut, height=400), use_container_width=True)
+
+        st.subheader("Actionable Purchase Order Plan")
+        display_cols = [
+            "sku_id",
+            "sku_name",
+            "abc_xyz_class",
+            "order_priority",
+            "current_stock",
+            "smart_rop",
+            "horizon_forecast_units",
+            "days_of_supply",
+            "recommended_order_qty",
+            "estimated_order_cost",
+        ]
+        st.dataframe(action_plan[display_cols], use_container_width=True, hide_index=True)
+        st.download_button(
+            label="Download ERP Purchase Order Plan (CSV)",
+            data=action_plan.to_csv(index=False).encode("utf-8"),
+            file_name="smartstock_erp_purchase_orders.csv",
+            mime="text/csv",
+        )
+
+    # ------------------------------------------------------------------
+    # TAB 3: BACKTEST & ACCURACY
     # ------------------------------------------------------------------
     with tab2:
         st.subheader("60-Day Temporal Holdout: Baseline vs. ML vs. Auto-Champion")

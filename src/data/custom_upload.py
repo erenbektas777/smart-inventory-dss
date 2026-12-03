@@ -12,6 +12,7 @@ from src.forecasting.features import (
     create_forecast_features,
     temporal_train_test_split,
 )
+from src.forecasting.future import forecast_future_horizon
 from src.forecasting.metrics import evaluate_forecasts
 from src.forecasting.models import (
     predict_baselines,
@@ -31,6 +32,7 @@ AUTO_DETECT_PATTERNS: dict[str, tuple[str, ...]] = {
     "category": ("category", "dept", "group", "kategori"),
     "promo_flag": ("promo_flag", "promo", "discount", "campaign", "kampanya"),
     "unit_cost": ("unit_cost", "cost", "cogs", "maliyet"),
+    "current_stock": ("current_stock", "on_hand", "inventory", "stock", "mevcut_stok", "stok"),
 }
 
 NON_INVENTORY_SKU_CODES: set[str] = {
@@ -148,6 +150,12 @@ def adapt_uploaded_csv(
     else:
         df["unit_cost"] = df["unit_price"] * (1.0 - default_margin)
 
+    stock_col = col_map.get("current_stock")
+    if stock_col and stock_col in raw_df.columns:
+        df["current_stock"] = pd.to_numeric(raw_df[stock_col], errors="coerce")
+    else:
+        df["current_stock"] = np.nan
+
     # Drop invalid dates, empty SKUs, invalid prices, and negative returns before daily aggregation
     df = df.dropna(subset=["date", "unit_price"])
     df = df[(df["sku_id"] != "") & (df["sku_id"].str.lower() != "nan")]
@@ -188,12 +196,14 @@ def adapt_uploaded_csv(
     daily_sales["unit_price"] = daily_sales["unit_price"].round(2)
 
     sku_catalog = (
-        df.groupby("sku_id", as_index=False)
+        df.sort_values("date")
+        .groupby("sku_id", as_index=False)
         .agg(
             sku_name=("sku_name", "first"),
             category=("category", "first"),
             unit_price=("unit_price", "mean"),
             unit_cost=("unit_cost", "mean"),
+            current_stock=("current_stock", "last"),
         )
     )
     sku_catalog["unit_price"] = sku_catalog["unit_price"].round(2)
@@ -295,8 +305,27 @@ def run_custom_pipeline(
         seed=42,
     )
 
+    current_stock_map: dict[str, float] | None = None
+    if "current_stock" in sku_catalog.columns and sku_catalog["current_stock"].notna().any():
+        valid_stocks = sku_catalog.dropna(subset=["current_stock"])
+        current_stock_map = {
+            str(r["sku_id"]): max(0.0, float(r["current_stock"]))
+            for _, r in valid_stocks.iterrows()
+        }
+
+    future_daily, future_action_plan = forecast_future_horizon(
+        panel_df=panel_df,
+        sku_catalog=sku_catalog,
+        policies_df=policies_df,
+        horizon_days=30,
+        promo_plan_flag=0,
+        current_stock_map=current_stock_map,
+    )
+
     return {
         "clean_sales": clean_sales,
+        "panel_df": panel_df,
+        "sku_catalog": sku_catalog,
         "abc_xyz": abc_xyz_df,
         "model_comp": model_comp,
         "test_preds": test_preds,
@@ -306,6 +335,8 @@ def run_custom_pipeline(
         "policies": policies_df,
         "sim_results": sim_results,
         "portfolio_summary": portfolio_summary,
+        "future_daily": future_daily,
+        "future_action_plan": future_action_plan,
         "cleaning_report": cleaning_report,
         "test_days": resolved_test_days,
         "n_skus": int(sku_catalog["sku_id"].nunique()),

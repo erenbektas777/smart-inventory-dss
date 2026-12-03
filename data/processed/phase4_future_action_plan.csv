@@ -1,0 +1,51 @@
+sku_id,sku_name,category,abc_xyz_class,current_stock,smart_safety_stock,smart_rop,smart_order_up_to,horizon_forecast_units,avg_future_daily_demand,p95_horizon_units,days_of_supply,order_priority,recommended_order_qty,estimated_order_cost,unit_cost
+SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,845.9,399.3,939.8,1300.2,3532.1,117.74,7657.3,7.2,URGENT,454,49849.2,109.8
+SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,846.5,366.4,940.6,1323.4,2722.6,90.75,4218.7,9.3,URGENT,477,19199.25,40.25
+SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,803.8,375.2,893.1,1238.4,1643.4,54.78,3144.3,14.7,URGENT,435,13284.9,30.54
+SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,1807.1,1356.0,2007.9,2790.2,5746.2,191.54,27824.0,9.4,URGENT,983,13191.86,13.42
+SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,559.0,454.2,621.1,954.9,2413.0,80.43,11824.4,6.9,URGENT,396,10620.72,26.82
+SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,361.0,166.8,401.1,635.5,1555.3,51.84,2479.5,7.0,URGENT,274,9590.0,35.0
+SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,504.7,383.4,560.8,738.1,1516.5,50.55,7306.3,10.0,URGENT,233,8963.51,38.47
+SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,52.2,21.7,58.0,109.9,407.4,13.58,452.7,3.8,URGENT,58,4268.22,73.59
+SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,50.0,37.8,55.5,114.7,457.9,15.26,1251.8,3.3,URGENT,65,4057.3,62.42
+SKU-1015,Oat Milk Barista 1L,Beverages,BZ,96.3,68.2,107.0,184.6,458.4,15.28,1486.5,6.3,URGENT,88,3780.48,42.96
+SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,107.0,57.5,118.9,192.5,1137.5,37.92,1677.5,2.8,URGENT,86,3556.96,41.36
+SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,52.8,22.5,58.7,82.8,384.5,12.82,502.4,4.1,URGENT,30,3335.1,111.17
+SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,46.0,33.8,51.1,75.8,345.8,11.53,667.5,4.0,URGENT,30,3323.1,110.77
+SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,141.8,103.2,157.5,204.1,567.7,18.92,1880.1,7.5,URGENT,62,3116.12,50.26
+SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,108.6,77.1,120.7,149.8,387.4,12.91,1270.3,8.4,URGENT,41,3072.13,74.93
+SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,112.4,54.0,124.9,243.2,667.1,22.24,1174.8,5.1,URGENT,131,3020.86,23.06
+SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,378.3,279.5,420.3,561.1,1552.4,51.75,6485.1,7.3,URGENT,183,2810.88,15.36
+SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,77.6,53.4,86.2,108.0,371.8,12.39,690.9,6.3,URGENT,30,2760.9,92.03
+SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,29.7,13.5,33.0,54.7,346.2,11.54,496.2,2.6,URGENT,25,2510.75,100.43
+SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,79.8,56.0,88.7,143.3,535.5,17.85,1686.1,4.5,URGENT,63,2489.76,39.52
+SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,57.7,25.4,64.1,218.9,430.0,14.33,558.8,4.0,URGENT,161,2464.91,15.31
+SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,61.8,48.1,68.7,137.1,430.8,14.36,1294.9,4.3,URGENT,75,2419.5,32.26
+SKU-1014,Matcha Green Tea 12pk,Beverages,CY,21.9,9.0,24.4,85.6,356.3,11.88,440.8,1.8,URGENT,64,2413.44,37.71
+SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,54.5,22.7,60.6,114.8,393.7,13.12,566.2,4.2,URGENT,60,2226.6,37.11
+SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,32.8,22.2,36.5,56.9,362.8,12.09,756.8,2.7,URGENT,24,2169.36,90.39
+SKU-1019,Tonic Water 4pk,Beverages,BZ,38.5,27.2,42.7,73.8,328.7,10.96,682.5,3.5,URGENT,35,2013.55,57.53
+SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,36.7,29.1,40.8,79.7,429.2,14.31,1429.1,2.6,URGENT,43,1973.27,45.89
+SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,47.4,36.4,52.6,79.7,358.3,11.94,678.4,4.0,URGENT,32,1849.92,57.81
+SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,30.8,12.9,34.2,119.4,392.6,13.09,438.8,2.4,URGENT,89,1802.25,20.25
+SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,96.2,63.3,106.9,169.2,377.8,12.59,1156.8,7.6,URGENT,73,1800.91,24.67
+SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,11.8,4.7,13.2,37.3,316.4,10.55,441.0,1.1,URGENT,26,1765.14,67.89
+SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,19.5,12.4,21.7,52.5,358.7,11.96,674.5,1.6,URGENT,33,1680.69,50.93
+SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,42.8,18.8,47.6,95.5,389.6,12.99,461.5,3.3,URGENT,53,1479.76,27.92
+SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,13.9,5.4,15.4,44.1,328.2,10.94,416.8,1.3,URGENT,30,1474.8,49.16
+SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,17.1,9.7,19.0,49.8,422.4,14.08,668.1,1.2,URGENT,33,1474.77,44.69
+SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,11.3,4.7,12.6,29.9,318.5,10.62,509.4,1.1,URGENT,19,1377.5,72.5
+SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,7.1,3.1,7.9,21.6,315.0,10.5,497.8,0.7,URGENT,14,1336.44,95.46
+SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,42.7,30.5,47.5,81.4,401.4,13.38,1361.6,3.2,URGENT,39,1332.24,34.16
+SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,10.3,4.9,11.5,38.0,315.7,10.52,464.6,1.0,URGENT,28,1272.32,45.44
+SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,20.5,8.3,22.8,54.9,362.2,12.07,497.2,1.7,URGENT,34,1257.32,36.98
+SKU-1018,Specialty Roast Beans 500g,Beverages,CY,19.6,9.0,21.8,73.0,325.1,10.84,448.2,1.8,URGENT,53,1212.64,22.88
+SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.1,9.0,13.4,28.9,355.1,11.84,650.1,1.0,URGENT,17,1163.48,68.44
+SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,74.8,52.5,83.1,134.0,458.3,15.28,1639.8,4.9,URGENT,59,1150.5,19.5
+SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,15.4,6.4,17.1,47.9,323.9,10.8,412.0,1.4,URGENT,33,1150.05,34.85
+SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,14.7,6.2,16.4,39.1,312.6,10.42,540.2,1.4,URGENT,24,878.16,36.59
+SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,20.9,7.8,23.2,74.8,345.5,11.52,476.1,1.8,URGENT,54,869.94,16.11
+SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,5.2,3.0,5.8,15.8,312.7,10.42,518.4,0.5,URGENT,11,773.08,70.28
+SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,8.9,4.8,9.9,28.0,323.8,10.79,451.8,0.8,URGENT,19,651.13,34.27
+SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,4.1,2.2,4.6,12.7,315.3,10.51,462.5,0.4,URGENT,9,622.71,69.19
+SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,4.0,2.3,4.4,12.0,315.1,10.5,433.6,0.4,URGENT,8,541.44,67.68

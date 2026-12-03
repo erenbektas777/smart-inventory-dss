@@ -1,0 +1,1501 @@
+date,sku_id,sku_name,category,abc_xyz_class,forecast_units,pred_q50,pred_q90,pred_q95
+2026-12-01,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,59.3,0.02,227.16,378.45
+2026-12-01,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,14.09,0.02,42.56,63.05
+2026-12-01,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,4.99,17.64,24.54
+2026-12-01,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,8.93,1.18,4.32,4.93
+2026-12-01,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,8.93,0.96,4.13,4.7
+2026-12-01,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,13.8,0.02,34.54,51.91
+2026-12-01,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,9.49,0.02,10.91,20.49
+2026-12-01,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,8.93,2.32,5.29,6.34
+2026-12-01,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,8.93,0.89,4.13,4.47
+2026-12-01,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,13.8,0.02,29.49,46.75
+2026-12-01,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,0.02,34.27,55.23
+2026-12-01,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.22,7.64,11.0,12.36
+2026-12-01,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,8.93,1.05,4.13,4.46
+2026-12-01,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,9.3,3.82,7.26,7.88
+2026-12-01,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,14.09,0.02,37.97,52.01
+2026-12-01,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,27.51,50.35,59.3
+2026-12-01,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,150.77,0.02,572.41,846.52
+2026-12-01,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,8.93,2.68,6.54,7.0
+2026-12-01,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.11,0.02,16.37,22.65
+2026-12-01,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.8,9.6,14.73,16.27
+2026-12-01,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,8.93,2.03,5.48,6.19
+2026-12-01,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,12.53,7.57,12.24,13.04
+2026-12-01,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,9.49,0.12,13.62,20.31
+2026-12-01,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,9.11,1.05,12.42,20.96
+2026-12-01,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.02,34.72,57.61
+2026-12-01,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,8.93,1.02,4.13,4.47
+2026-12-01,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.22,9.73,13.24,15.89
+2026-12-01,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,8.93,1.87,5.14,5.9
+2026-12-01,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,8.93,1.09,4.13,4.61
+2026-12-01,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,0.02,43.76,65.46
+2026-12-01,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,54.64,65.62,79.45
+2026-12-01,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,9.11,2.98,7.69,8.86
+2026-12-01,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,9.49,0.02,12.83,22.38
+2026-12-01,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,25.5,20.74,43.21,44.51
+2026-12-01,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,9.49,0.33,14.1,23.22
+2026-12-01,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.96,0.02,137.87,274.63
+2026-12-01,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,55.11,0.02,174.06,252.35
+2026-12-01,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,0.07,41.43,63.54
+2026-12-01,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,7.43,10.9,12.34
+2026-12-01,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,12.53,0.02,38.79,72.84
+2026-12-01,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,105.95,108.62,211.34,238.84
+2026-12-01,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.02,27.76,44.05
+2026-12-01,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,9.72,0.02,21.01,30.7
+2026-12-01,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,8.93,1.03,4.13,4.46
+2026-12-01,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,56.01,61.83,100.37,113.4
+2026-12-01,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,8.93,1.37,4.32,4.9
+2026-12-01,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,9.72,3.91,10.03,11.19
+2026-12-01,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,84.02,95.86,113.73,120.76
+2026-12-01,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,9.49,3.53,9.16,10.19
+2026-12-01,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,11.14,6.05,10.44,12.04
+2026-12-02,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,58.03,0.02,228.44,412.91
+2026-12-02,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,14.09,0.11,36.83,58.73
+2026-12-02,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,6.38,18.45,24.5
+2026-12-02,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,8.93,1.71,4.8,5.56
+2026-12-02,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,8.93,1.32,4.58,7.43
+2026-12-02,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,13.8,0.05,35.09,52.2
+2026-12-02,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,9.49,0.54,11.36,19.26
+2026-12-02,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,8.93,2.41,6.3,7.09
+2026-12-02,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,8.93,1.44,4.48,6.67
+2026-12-02,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,14.09,0.02,30.74,46.67
+2026-12-02,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,0.67,36.71,53.26
+2026-12-02,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.22,7.5,11.73,12.74
+2026-12-02,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,8.93,1.31,4.32,5.75
+2026-12-02,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,9.3,4.05,8.34,9.56
+2026-12-02,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,14.09,0.02,39.4,50.88
+2026-12-02,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,32.22,55.47,64.51
+2026-12-02,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,168.3,0.7,653.32,836.78
+2026-12-02,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,8.93,2.76,7.54,8.72
+2026-12-02,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.11,0.02,16.45,23.64
+2026-12-02,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.8,10.22,14.68,16.44
+2026-12-02,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,8.93,2.55,5.93,6.67
+2026-12-02,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,12.53,9.03,13.82,14.02
+2026-12-02,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,9.49,0.02,13.65,20.66
+2026-12-02,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,9.11,0.02,13.11,19.74
+2026-12-02,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.15,36.26,53.67
+2026-12-02,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,8.93,1.1,4.32,7.43
+2026-12-02,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.22,6.64,13.48,18.62
+2026-12-02,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,8.93,2.67,5.61,6.39
+2026-12-02,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,8.93,1.32,4.6,6.7
+2026-12-02,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,0.05,42.96,67.7
+2026-12-02,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,58.55,69.03,80.28
+2026-12-02,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,9.49,3.45,7.71,10.59
+2026-12-02,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,9.72,2.76,13.28,23.19
+2026-12-02,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.91,37.56,46.18
+2026-12-02,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,9.49,0.2,13.95,23.74
+2026-12-02,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.96,0.02,160.22,296.17
+2026-12-02,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,55.11,3.02,177.29,233.27
+2026-12-02,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,2.38,42.12,63.44
+2026-12-02,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,6.83,11.36,12.88
+2026-12-02,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,13.8,0.02,36.51,59.08
+2026-12-02,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,109.08,115.75,218.44,250.63
+2026-12-02,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,2.91,25.66,53.75
+2026-12-02,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,10.93,0.02,20.37,26.37
+2026-12-02,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,8.93,1.43,4.58,7.26
+2026-12-02,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,56.01,65.07,97.97,114.45
+2026-12-02,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,8.93,1.81,4.78,6.54
+2026-12-02,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,9.49,3.91,9.84,11.8
+2026-12-02,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,83.89,96.11,113.97,120.38
+2026-12-02,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,9.49,3.77,10.05,11.18
+2026-12-02,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,6.12,11.03,12.28
+2026-12-03,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,59.79,0.02,278.8,481.78
+2026-12-03,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,14.09,0.02,37.09,58.99
+2026-12-03,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,7.87,18.75,24.5
+2026-12-03,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,8.93,1.59,5.42,6.29
+2026-12-03,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,8.93,1.46,6.26,8.49
+2026-12-03,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,14.09,3.25,40.28,64.77
+2026-12-03,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,9.49,1.84,11.6,20.61
+2026-12-03,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,8.93,2.67,7.25,8.76
+2026-12-03,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,8.93,1.74,5.7,7.6
+2026-12-03,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,14.09,5.78,32.35,47.14
+2026-12-03,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.22,0.02,32.87,56.47
+2026-12-03,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.22,7.53,12.05,12.7
+2026-12-03,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,8.93,1.43,4.88,9.46
+2026-12-03,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,9.54,3.92,8.3,9.68
+2026-12-03,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,14.09,0.02,40.06,51.63
+2026-12-03,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,30.74,52.08,61.08
+2026-12-03,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,169.13,0.7,812.34,1056.09
+2026-12-03,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.11,2.36,7.48,8.94
+2026-12-03,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.11,0.02,16.45,24.66
+2026-12-03,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.8,7.75,14.56,16.04
+2026-12-03,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,8.93,2.88,6.82,7.44
+2026-12-03,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,12.53,8.99,14.22,14.22
+2026-12-03,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,9.49,0.02,13.65,20.9
+2026-12-03,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,9.11,0.02,12.87,19.74
+2026-12-03,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.02,36.16,62.06
+2026-12-03,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,8.93,1.59,5.4,7.64
+2026-12-03,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.22,7.6,12.96,15.67
+2026-12-03,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,8.93,2.69,6.12,6.71
+2026-12-03,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,8.93,1.54,5.29,6.44
+2026-12-03,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,9.04,42.96,65.74
+2026-12-03,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,60.23,74.61,82.59
+2026-12-03,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,9.49,3.44,9.11,10.78
+2026-12-03,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,9.72,0.02,13.09,23.96
+2026-12-03,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,21.35,37.1,44.67
+2026-12-03,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,9.49,0.02,12.63,26.05
+2026-12-03,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.96,0.02,174.05,296.17
+2026-12-03,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,55.11,0.02,183.27,254.08
+2026-12-03,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,13.42,47.51,72.68
+2026-12-03,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,5.73,11.36,12.9
+2026-12-03,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,13.8,0.02,37.15,59.08
+2026-12-03,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,122.29,123.25,238.63,284.18
+2026-12-03,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.02,27.86,47.14
+2026-12-03,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,10.93,0.02,20.37,26.37
+2026-12-03,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,8.93,1.35,5.83,8.19
+2026-12-03,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,56.01,62.67,100.09,116.2
+2026-12-03,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,8.93,1.98,5.71,6.45
+2026-12-03,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,9.72,4.01,9.93,12.38
+2026-12-03,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,85.58,97.88,113.04,122.11
+2026-12-03,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,9.49,3.72,10.08,11.72
+2026-12-03,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,6.48,11.19,12.64
+2026-12-04,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,96.12,0.02,494.48,616.29
+2026-12-04,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,14.09,0.02,43.41,69.36
+2026-12-04,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,9.33,24.41,33.38
+2026-12-04,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,8.93,2.03,7.12,8.21
+2026-12-04,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,8.93,1.24,8.38,16.38
+2026-12-04,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,12.22,0.1,38.04,58.81
+2026-12-04,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,9.72,0.02,13.53,30.13
+2026-12-04,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.11,2.44,8.6,10.82
+2026-12-04,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,8.93,2.58,8.33,11.22
+2026-12-04,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,13.8,0.02,35.5,57.61
+2026-12-04,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.53,0.02,41.01,61.88
+2026-12-04,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.22,9.85,14.38,15.53
+2026-12-04,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,8.93,1.77,7.13,11.09
+2026-12-04,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,9.72,5.25,9.8,12.15
+2026-12-04,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,14.09,0.02,47.2,66.06
+2026-12-04,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,42.51,70.89,83.01
+2026-12-04,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,312.92,0.02,1140.18,1564.58
+2026-12-04,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.11,4.11,8.93,12.49
+2026-12-04,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.11,0.02,18.85,31.22
+2026-12-04,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.8,12.85,19.77,19.77
+2026-12-04,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,8.93,2.88,8.24,10.39
+2026-12-04,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,12.53,11.78,16.8,17.07
+2026-12-04,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,9.72,0.2,16.32,31.86
+2026-12-04,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,9.49,0.02,15.25,28.18
+2026-12-04,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.02,39.65,61.69
+2026-12-04,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,8.93,2.3,7.47,9.53
+2026-12-04,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,7.3,16.0,18.79
+2026-12-04,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,8.93,3.47,7.59,8.78
+2026-12-04,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,8.93,2.25,7.23,9.15
+2026-12-04,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,18.41,0.02,55.92,75.28
+2026-12-04,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,78.97,99.19,104.75
+2026-12-04,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,9.49,5.37,10.78,12.89
+2026-12-04,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,9.98,0.02,16.48,31.17
+2026-12-04,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,27.81,50.97,58.71
+2026-12-04,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,9.72,0.02,15.79,29.86
+2026-12-04,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.42,0.02,203.91,274.5
+2026-12-04,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,52.55,0.02,170.8,282.5
+2026-12-04,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,0.02,55.44,77.34
+2026-12-04,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,9.64,14.56,15.73
+2026-12-04,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,13.8,0.02,43.88,65.58
+2026-12-04,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,136.9,155.23,342.99,345.32
+2026-12-04,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.02,31.25,54.18
+2026-12-04,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,11.14,1.69,19.94,30.85
+2026-12-04,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,8.93,2.14,8.77,11.1
+2026-12-04,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,62.86,79.81,118.91,129.64
+2026-12-04,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,8.93,1.98,7.47,8.95
+2026-12-04,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,9.98,6.0,11.73,14.35
+2026-12-04,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,108.5,124.04,156.18,174.5
+2026-12-04,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,9.72,5.06,12.26,14.28
+2026-12-04,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,8.47,13.28,14.95
+2026-12-05,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,110.65,0.02,508.28,672.44
+2026-12-05,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.92,0.02,50.08,70.37
+2026-12-05,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,9.43,23.58,31.03
+2026-12-05,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,8.93,2.02,8.04,10.39
+2026-12-05,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.11,1.35,9.02,18.5
+2026-12-05,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,12.22,0.02,37.86,56.65
+2026-12-05,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,9.72,0.02,13.53,29.91
+2026-12-05,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.11,3.15,10.37,12.65
+2026-12-05,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.11,2.07,8.68,11.11
+2026-12-05,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,13.8,0.02,36.74,58.91
+2026-12-05,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.22,0.02,38.35,61.88
+2026-12-05,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.22,10.03,14.39,16.0
+2026-12-05,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.11,2.5,8.7,13.21
+2026-12-05,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,9.98,5.85,9.87,14.24
+2026-12-05,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,14.09,0.02,47.2,63.37
+2026-12-05,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,34.03,62.91,72.87
+2026-12-05,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,478.23,0.7,1094.14,1595.01
+2026-12-05,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.11,4.49,9.02,11.13
+2026-12-05,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.11,0.02,19.14,32.28
+2026-12-05,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.8,13.08,19.77,19.77
+2026-12-05,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,9.11,4.06,9.3,10.71
+2026-12-05,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,12.53,11.04,16.88,16.88
+2026-12-05,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,9.98,0.02,16.71,32.64
+2026-12-05,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,9.49,0.1,15.28,27.75
+2026-12-05,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.02,39.65,62.0
+2026-12-05,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.11,2.07,8.68,12.83
+2026-12-05,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.22,11.95,17.2,19.67
+2026-12-05,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,8.93,3.66,8.27,9.9
+2026-12-05,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,8.93,2.61,8.32,10.52
+2026-12-05,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,0.02,55.45,76.86
+2026-12-05,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,70.95,90.97,102.18
+2026-12-05,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,9.49,5.33,11.88,13.94
+2026-12-05,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,10.93,0.02,16.52,31.17
+2026-12-05,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,25.56,49.24,53.89
+2026-12-05,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,10.93,0.02,15.3,30.3
+2026-12-05,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.42,5.08,205.41,368.99
+2026-12-05,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,52.55,1.07,177.54,286.12
+2026-12-05,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,0.02,54.18,75.6
+2026-12-05,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,9.75,14.47,15.62
+2026-12-05,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,14.09,0.14,43.88,65.14
+2026-12-05,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,151.85,158.34,361.61,361.61
+2026-12-05,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.02,33.36,54.84
+2026-12-05,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,0.02,23.24,33.34
+2026-12-05,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.11,2.73,8.86,13.58
+2026-12-05,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,62.86,82.72,141.16,143.75
+2026-12-05,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.11,2.7,8.61,10.67
+2026-12-05,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,10.93,6.37,11.72,14.37
+2026-12-05,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,112.77,123.51,157.72,175.26
+2026-12-05,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,9.72,5.45,12.32,14.52
+2026-12-05,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,7.95,13.57,14.7
+2026-12-06,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,67.72,0.02,528.59,604.88
+2026-12-06,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.92,0.02,49.26,73.85
+2026-12-06,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,9.35,22.59,30.07
+2026-12-06,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.11,2.37,8.74,10.93
+2026-12-06,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.11,1.89,10.41,14.56
+2026-12-06,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,12.53,0.02,42.39,61.5
+2026-12-06,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,10.93,0.33,13.83,29.91
+2026-12-06,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.11,3.92,10.73,12.86
+2026-12-06,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.11,2.73,10.02,12.79
+2026-12-06,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,14.09,0.02,36.47,60.69
+2026-12-06,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.22,5.15,37.49,61.02
+2026-12-06,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.22,9.74,14.46,16.67
+2026-12-06,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.11,2.69,10.53,14.88
+2026-12-06,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,10.93,5.38,11.48,14.17
+2026-12-06,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,13.8,0.1,45.62,67.13
+2026-12-06,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,33.19,70.82,78.0
+2026-12-06,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,261.66,0.02,940.34,1350.01
+2026-12-06,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.49,4.74,10.75,12.89
+2026-12-06,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.11,0.02,18.57,32.16
+2026-12-06,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.8,12.16,19.52,19.54
+2026-12-06,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,9.11,3.68,9.08,12.77
+2026-12-06,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,12.53,11.54,16.26,16.26
+2026-12-06,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,10.93,0.75,17.22,32.97
+2026-12-06,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,9.49,0.59,15.5,28.84
+2026-12-06,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.02,39.79,60.78
+2026-12-06,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.11,1.97,10.43,12.65
+2026-12-06,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,10.9,17.36,18.84
+2026-12-06,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,9.11,4.13,9.3,11.0
+2026-12-06,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.11,3.08,10.6,13.08
+2026-12-06,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,2.99,55.67,76.81
+2026-12-06,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,71.23,98.29,98.29
+2026-12-06,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,9.72,5.32,11.83,14.06
+2026-12-06,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,9.98,0.02,15.22,31.32
+2026-12-06,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,23.63,49.27,52.89
+2026-12-06,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,10.93,0.02,15.3,30.57
+2026-12-06,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.42,0.02,212.47,261.38
+2026-12-06,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,52.55,0.02,210.83,210.83
+2026-12-06,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,18.98,3.32,55.58,72.22
+2026-12-06,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,9.83,14.46,15.86
+2026-12-06,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,14.09,0.02,43.08,71.78
+2026-12-06,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,151.85,167.01,377.52,377.52
+2026-12-06,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.02,30.43,54.18
+2026-12-06,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,2.0,21.99,28.87
+2026-12-06,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.11,3.17,10.64,13.35
+2026-12-06,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,62.86,76.7,133.21,136.42
+2026-12-06,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.11,3.69,8.81,12.94
+2026-12-06,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,10.93,5.57,12.27,14.48
+2026-12-06,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,112.77,119.42,152.99,174.77
+2026-12-06,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,9.98,5.18,12.43,14.6
+2026-12-06,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,8.62,13.74,14.89
+2026-12-07,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,69.08,0.02,262.85,435.98
+2026-12-07,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.92,0.02,39.88,60.36
+2026-12-07,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,6.68,18.32,24.05
+2026-12-07,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.11,2.9,9.21,11.58
+2026-12-07,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.11,1.89,9.79,12.01
+2026-12-07,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,12.53,0.25,31.28,49.0
+2026-12-07,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,10.93,0.69,11.19,21.4
+2026-12-07,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.11,4.06,9.57,11.46
+2026-12-07,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.11,2.53,9.59,11.22
+2026-12-07,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,14.09,0.05,28.94,48.17
+2026-12-07,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.22,0.02,32.74,59.91
+2026-12-07,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.22,6.66,11.8,13.56
+2026-12-07,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.11,2.63,9.37,13.42
+2026-12-07,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,10.93,5.39,10.56,12.62
+2026-12-07,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,13.8,0.05,38.34,51.77
+2026-12-07,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.51,50.04,58.05
+2026-12-07,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,196.83,0.02,651.0,1016.46
+2026-12-07,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.49,2.89,9.26,11.26
+2026-12-07,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.49,0.6,15.52,23.23
+2026-12-07,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.8,9.98,16.53,23.32
+2026-12-07,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,9.49,3.46,9.28,11.07
+2026-12-07,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.8,9.16,12.63,19.16
+2026-12-07,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,10.93,0.95,14.28,23.41
+2026-12-07,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,9.72,0.02,12.88,21.07
+2026-12-07,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.02,34.44,58.3
+2026-12-07,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.11,2.43,9.4,11.01
+2026-12-07,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,8.9,12.92,15.88
+2026-12-07,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,9.49,3.43,8.29,10.47
+2026-12-07,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.11,2.5,9.08,11.32
+2026-12-07,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,0.12,42.06,65.87
+2026-12-07,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,61.59,65.36,76.77
+2026-12-07,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,9.72,4.42,9.99,11.57
+2026-12-07,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,10.93,0.02,13.04,24.02
+2026-12-07,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,22.61,36.98,44.24
+2026-12-07,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,11.14,0.02,12.84,23.79
+2026-12-07,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.96,3.09,151.64,264.95
+2026-12-07,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,54.0,0.02,141.91,272.01
+2026-12-07,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,0.07,46.75,71.8
+2026-12-07,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,9.07,12.34,13.29
+2026-12-07,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,14.09,0.02,35.74,59.54
+2026-12-07,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,105.4,112.95,249.22,249.22
+2026-12-07,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.02,23.85,47.26
+2026-12-07,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,0.02,20.09,24.64
+2026-12-07,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.11,25.33,25.33,25.33
+2026-12-07,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,56.01,61.13,88.69,112.49
+2026-12-07,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.11,2.34,9.08,11.41
+2026-12-07,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,10.93,5.31,10.92,12.15
+2026-12-07,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,84.02,94.19,121.36,126.67
+2026-12-07,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,9.72,3.99,8.81,11.03
+2026-12-07,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,6.83,11.74,12.74
+2026-12-08,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,80.37,0.02,256.81,480.4
+2026-12-08,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.92,0.14,40.21,60.34
+2026-12-08,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,7.43,18.31,23.91
+2026-12-08,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.11,2.97,12.38,14.94
+2026-12-08,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.11,2.59,13.73,19.5
+2026-12-08,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,12.53,0.98,31.45,51.13
+2026-12-08,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,11.14,0.41,11.85,21.21
+2026-12-08,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.49,3.24,12.44,15.07
+2026-12-08,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.11,2.75,12.78,16.65
+2026-12-08,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,14.09,0.1,29.18,49.16
+2026-12-08,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.22,0.14,32.18,55.46
+2026-12-08,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.22,7.8,14.69,17.56
+2026-12-08,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.11,2.7,12.41,17.51
+2026-12-08,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,10.93,5.76,13.15,16.23
+2026-12-08,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,14.09,0.14,38.66,57.61
+2026-12-08,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.1,50.64,59.22
+2026-12-08,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,171.58,0.02,640.48,917.47
+2026-12-08,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.49,3.47,12.9,14.91
+2026-12-08,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.49,0.1,15.5,21.81
+2026-12-08,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,9.42,16.53,23.82
+2026-12-08,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,9.49,3.3,11.42,15.29
+2026-12-08,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.8,9.36,16.17,19.32
+2026-12-08,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,10.93,0.1,14.2,24.22
+2026-12-08,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,9.72,0.64,12.57,21.71
+2026-12-08,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,1.24,34.42,49.81
+2026-12-08,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.11,2.03,12.7,19.07
+2026-12-08,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,9.21,15.6,24.12
+2026-12-08,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,9.49,3.88,11.36,15.23
+2026-12-08,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.11,2.81,12.25,15.51
+2026-12-08,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,0.1,42.39,73.92
+2026-12-08,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,60.77,66.35,75.06
+2026-12-08,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,9.98,4.32,13.8,17.08
+2026-12-08,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,10.93,0.1,12.64,20.44
+2026-12-08,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.75,36.98,44.24
+2026-12-08,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,0.41,14.34,23.48
+2026-12-08,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,48.84,0.14,133.92,258.7
+2026-12-08,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,55.11,28.72,135.59,253.0
+2026-12-08,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,18.41,13.6,40.7,61.31
+2026-12-08,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,8.95,14.88,17.59
+2026-12-08,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,14.09,0.07,45.13,63.58
+2026-12-08,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,105.95,110.9,240.37,240.37
+2026-12-08,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.53,0.93,25.2,48.31
+2026-12-08,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,1.6,17.98,22.25
+2026-12-08,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.11,3.21,13.35,17.15
+2026-12-08,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,56.01,61.28,87.37,102.16
+2026-12-08,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.11,3.46,12.45,16.89
+2026-12-08,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,11.14,7.43,13.19,17.04
+2026-12-08,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,84.02,90.35,113.63,122.05
+2026-12-08,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,9.72,4.79,9.09,18.14
+2026-12-08,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,7.83,14.3,21.32
+2026-12-09,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,67.59,0.02,270.63,478.67
+2026-12-09,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.92,0.14,40.2,59.86
+2026-12-09,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,7.86,18.81,23.88
+2026-12-09,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.11,3.24,12.44,13.35
+2026-12-09,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.11,3.09,13.83,20.28
+2026-12-09,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,12.53,0.05,33.73,53.53
+2026-12-09,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,4.12,13.45,21.21
+2026-12-09,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.49,3.82,12.44,13.31
+2026-12-09,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.11,3.27,13.52,17.39
+2026-12-09,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,0.1,33.29,50.46
+2026-12-09,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.22,0.05,31.84,54.17
+2026-12-09,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.22,7.8,14.89,15.78
+2026-12-09,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.11,3.06,12.81,14.55
+2026-12-09,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,11.14,5.77,13.11,15.93
+2026-12-09,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,14.09,0.14,39.51,57.46
+2026-12-09,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.71,51.3,59.22
+2026-12-09,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,204.59,0.02,695.71,974.58
+2026-12-09,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.49,3.89,12.96,13.31
+2026-12-09,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.49,0.1,15.5,21.85
+2026-12-09,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,10.6,16.44,22.67
+2026-12-09,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,9.49,4.18,11.36,13.27
+2026-12-09,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.8,9.41,16.2,18.91
+2026-12-09,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,11.14,0.64,14.8,23.31
+2026-12-09,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,10.93,0.1,12.69,20.36
+2026-12-09,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,1.24,35.26,48.31
+2026-12-09,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.11,2.82,13.45,20.25
+2026-12-09,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,8.88,15.81,21.65
+2026-12-09,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,9.49,3.79,11.36,13.63
+2026-12-09,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.11,2.51,12.34,13.48
+2026-12-09,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,0.05,48.13,74.87
+2026-12-09,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,44.35,64.88,73.65
+2026-12-09,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,10.93,5.08,13.16,15.74
+2026-12-09,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,1.32,14.07,21.44
+2026-12-09,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.66,37.65,43.63
+2026-12-09,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,2.17,14.49,22.32
+2026-12-09,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,48.84,0.14,133.9,258.7
+2026-12-09,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,53.18,28.61,134.68,259.9
+2026-12-09,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,18.41,0.07,40.9,63.47
+2026-12-09,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,8.9,15.65,16.44
+2026-12-09,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,0.14,40.68,62.92
+2026-12-09,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,108.53,113.96,250.24,250.24
+2026-12-09,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.53,0.05,31.08,51.58
+2026-12-09,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,1.56,17.86,21.88
+2026-12-09,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.11,3.22,13.39,17.93
+2026-12-09,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,56.01,51.77,83.39,96.34
+2026-12-09,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.11,3.19,12.44,15.29
+2026-12-09,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,5.91,13.38,16.71
+2026-12-09,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,84.55,90.79,116.54,124.86
+2026-12-09,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,10.93,4.88,12.55,16.75
+2026-12-09,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,7.85,14.58,19.3
+2026-12-10,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,69.36,0.02,324.61,485.09
+2026-12-10,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.92,0.14,40.2,57.24
+2026-12-10,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,7.76,18.81,23.91
+2026-12-10,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.11,3.17,12.98,15.21
+2026-12-10,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.11,2.69,13.35,19.68
+2026-12-10,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,13.8,0.05,35.75,51.66
+2026-12-10,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,2.86,13.15,20.78
+2026-12-10,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.49,4.16,13.45,14.73
+2026-12-10,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.11,2.48,13.27,18.59
+2026-12-10,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,7.14,33.5,48.43
+2026-12-10,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.22,1.15,32.97,51.42
+2026-12-10,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.53,7.87,14.81,15.78
+2026-12-10,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.11,4.0,13.36,17.39
+2026-12-10,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,6.05,14.45,16.32
+2026-12-10,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,14.09,0.14,40.15,57.46
+2026-12-10,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,29.04,52.31,59.22
+2026-12-10,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,228.76,15.43,944.49,1094.25
+2026-12-10,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.49,4.07,13.54,14.82
+2026-12-10,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.72,1.16,15.72,21.67
+2026-12-10,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,8.33,16.31,22.15
+2026-12-10,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,9.49,4.35,13.19,13.98
+2026-12-10,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.8,9.41,12.63,19.04
+2026-12-10,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,10.93,0.1,14.32,23.74
+2026-12-10,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,10.93,0.1,12.69,19.76
+2026-12-10,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.14,37.7,55.93
+2026-12-10,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.11,2.27,13.58,20.79
+2026-12-10,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,8.96,15.76,22.0
+2026-12-10,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,9.49,4.19,11.76,13.31
+2026-12-10,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.11,3.71,13.05,15.14
+2026-12-10,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,21.06,0.05,53.1,79.52
+2026-12-10,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,46.24,72.33,74.1
+2026-12-10,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,10.93,4.8,13.04,18.64
+2026-12-10,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,0.1,13.69,20.52
+2026-12-10,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,20.0,37.18,44.11
+2026-12-10,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,2.12,14.49,22.32
+2026-12-10,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,48.84,0.14,147.54,258.7
+2026-12-10,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,53.18,0.53,163.05,293.56
+2026-12-10,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,18.41,0.23,40.9,63.47
+2026-12-10,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.22,6.35,15.58,16.44
+2026-12-10,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,0.14,40.68,62.76
+2026-12-10,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,122.29,119.63,264.31,264.31
+2026-12-10,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.53,0.97,27.69,49.46
+2026-12-10,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,1.56,17.86,21.88
+2026-12-10,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.11,26.75,26.75,26.75
+2026-12-10,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,56.01,64.4,92.42,104.4
+2026-12-10,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.49,26.84,26.84,26.84
+2026-12-10,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,6.02,11.54,12.9
+2026-12-10,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,84.55,92.05,116.82,126.15
+2026-12-10,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,10.93,5.11,13.01,17.78
+2026-12-10,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,7.02,14.48,19.12
+2026-12-11,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,109.84,0.02,487.89,616.85
+2026-12-11,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.92,2.97,51.34,68.08
+2026-12-11,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,14.09,11.28,23.78,30.83
+2026-12-11,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.49,4.31,14.95,20.03
+2026-12-11,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.11,2.78,14.66,22.35
+2026-12-11,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,13.8,0.1,42.19,58.92
+2026-12-11,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,2.44,16.39,28.67
+2026-12-11,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.49,4.8,14.86,19.98
+2026-12-11,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.11,3.35,15.08,19.93
+2026-12-11,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,0.1,42.28,61.1
+2026-12-11,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.22,0.14,38.37,62.89
+2026-12-11,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.53,9.68,17.01,19.16
+2026-12-11,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.49,4.72,14.74,19.92
+2026-12-11,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,8.28,13.7,14.45
+2026-12-11,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,0.14,53.32,70.75
+2026-12-11,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,44.25,71.91,78.13
+2026-12-11,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,211.53,15.03,928.77,1073.75
+2026-12-11,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.72,5.03,15.26,18.4
+2026-12-11,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.98,1.18,19.13,29.93
+2026-12-11,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,12.45,19.11,25.44
+2026-12-11,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,9.72,5.65,14.21,17.21
+2026-12-11,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.8,11.89,14.64,17.2
+2026-12-11,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.22,0.81,17.98,34.09
+2026-12-11,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,11.14,0.1,15.45,27.65
+2026-12-11,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.14,38.92,53.04
+2026-12-11,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.11,4.06,14.6,22.06
+2026-12-11,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,10.64,18.16,24.97
+2026-12-11,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,9.49,5.22,14.14,16.93
+2026-12-11,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.49,3.86,14.74,20.06
+2026-12-11,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,18.41,0.1,55.28,80.93
+2026-12-11,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,55.31,115.53,115.53
+2026-12-11,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,10.93,6.43,14.68,20.33
+2026-12-11,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,0.1,16.43,29.09
+2026-12-11,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,22.96,47.6,52.89
+2026-12-11,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,2.72,17.41,30.64
+2026-12-11,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,51.3,0.14,204.11,268.66
+2026-12-11,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,52.04,5.19,166.05,228.55
+2026-12-11,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,18.98,3.28,53.66,66.37
+2026-12-11,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.53,10.84,17.33,19.19
+2026-12-11,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,0.14,51.42,71.6
+2026-12-11,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,139.24,152.95,356.98,356.98
+2026-12-11,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.1,33.25,55.69
+2026-12-11,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,7.71,21.08,28.51
+2026-12-11,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.11,3.89,15.12,21.7
+2026-12-11,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,59.4,72.77,122.03,122.03
+2026-12-11,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.49,4.51,14.63,20.12
+2026-12-11,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,8.68,13.81,15.4
+2026-12-11,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,118.08,114.38,153.27,170.89
+2026-12-11,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,10.93,7.32,14.74,19.56
+2026-12-11,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,11.18,16.55,20.32
+2026-12-12,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,146.66,13.69,516.53,540.53
+2026-12-12,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.92,3.11,51.34,79.75
+2026-12-12,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,9.4,21.47,27.11
+2026-12-12,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.49,4.59,14.6,20.35
+2026-12-12,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.49,2.56,14.66,22.68
+2026-12-12,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,13.8,0.1,42.41,61.65
+2026-12-12,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,0.41,15.32,30.14
+2026-12-12,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.72,5.31,15.21,20.4
+2026-12-12,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.49,3.38,15.08,20.26
+2026-12-12,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,0.1,42.83,61.11
+2026-12-12,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.53,0.14,39.71,60.37
+2026-12-12,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.53,9.76,18.44,19.65
+2026-12-12,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.49,4.16,14.53,20.25
+2026-12-12,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,8.04,14.02,15.03
+2026-12-12,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,0.14,53.32,71.75
+2026-12-12,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,37.22,71.09,71.09
+2026-12-12,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,196.66,0.02,829.96,999.26
+2026-12-12,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.72,5.27,15.36,18.91
+2026-12-12,SKU-1019,Tonic Water 4pk,Beverages,BZ,9.72,0.63,18.5,30.39
+2026-12-12,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,12.5,19.82,25.93
+2026-12-12,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,9.72,5.67,15.19,17.63
+2026-12-12,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.8,11.86,14.74,17.09
+2026-12-12,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.22,0.1,18.05,32.26
+2026-12-12,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,1.03,16.5,29.07
+2026-12-12,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.53,1.9,41.71,51.22
+2026-12-12,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.49,3.3,15.08,22.38
+2026-12-12,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,11.0,18.52,25.32
+2026-12-12,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,9.72,5.33,15.19,17.59
+2026-12-12,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.49,4.65,14.88,20.48
+2026-12-12,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,18.41,0.1,56.52,79.47
+2026-12-12,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,58.98,105.14,105.14
+2026-12-12,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,11.14,7.56,14.75,20.67
+2026-12-12,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,0.1,16.29,28.04
+2026-12-12,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,27.06,49.72,53.07
+2026-12-12,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,2.68,18.34,30.83
+2026-12-12,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,51.3,1.48,205.91,316.05
+2026-12-12,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,52.04,0.14,197.82,234.12
+2026-12-12,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,18.98,0.14,53.19,70.81
+2026-12-12,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.53,10.84,17.33,19.7
+2026-12-12,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,11.68,53.07,75.49
+2026-12-12,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,145.09,153.02,342.98,342.98
+2026-12-12,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.1,30.01,55.69
+2026-12-12,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,10.93,2.25,21.26,31.88
+2026-12-12,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.49,27.27,27.27,27.27
+2026-12-12,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,59.4,73.26,122.03,123.4
+2026-12-12,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.49,4.94,14.93,22.61
+2026-12-12,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,8.31,15.5,21.15
+2026-12-12,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,117.25,113.94,156.55,180.77
+2026-12-12,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,11.14,6.66,14.58,19.78
+2026-12-12,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,7.19,16.47,20.64
+2026-12-13,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,95.32,9.27,378.25,421.57
+2026-12-13,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,13.8,0.14,42.84,59.89
+2026-12-13,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,9.55,20.36,27.11
+2026-12-13,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.49,4.58,14.93,20.33
+2026-12-13,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.49,3.3,15.08,22.49
+2026-12-13,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,14.09,0.14,42.36,61.31
+2026-12-13,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,2.28,16.01,28.86
+2026-12-13,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.72,5.72,15.01,20.3
+2026-12-13,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.49,4.01,14.65,20.33
+2026-12-13,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,0.1,42.28,61.1
+2026-12-13,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,12.53,0.14,40.06,61.14
+2026-12-13,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.53,10.04,13.71,15.42
+2026-12-13,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.49,4.22,15.04,20.19
+2026-12-13,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,7.78,15.67,18.54
+2026-12-13,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,9.75,55.27,66.26
+2026-12-13,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,34.01,71.09,71.09
+2026-12-13,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,164.72,0.02,826.75,834.17
+2026-12-13,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.72,5.83,15.2,18.97
+2026-12-13,SKU-1019,Tonic Water 4pk,Beverages,BZ,10.93,0.41,18.76,30.14
+2026-12-13,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,12.4,18.63,22.41
+2026-12-13,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,9.98,5.84,15.23,17.56
+2026-12-13,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.8,11.44,14.64,17.07
+2026-12-13,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.22,1.03,18.05,33.68
+2026-12-13,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,1.13,16.49,30.13
+2026-12-13,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,9.72,38.48,50.48
+2026-12-13,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.49,3.82,14.6,22.45
+2026-12-13,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,10.9,18.16,25.32
+2026-12-13,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,9.72,5.78,15.23,17.66
+2026-12-13,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.49,5.03,15.07,20.42
+2026-12-13,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,19.18,17.38,57.45,74.76
+2026-12-13,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,54.94,115.53,115.53
+2026-12-13,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,11.14,7.42,14.75,20.77
+2026-12-13,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,8.9,17.73,28.42
+2026-12-13,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,22.96,45.86,45.86
+2026-12-13,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,0.41,18.52,29.92
+2026-12-13,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,51.3,4.62,191.24,219.51
+2026-12-13,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,52.04,34.07,184.83,196.57
+2026-12-13,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,18.98,0.14,54.6,70.81
+2026-12-13,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.53,10.64,17.33,19.7
+2026-12-13,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,7.18,50.6,66.73
+2026-12-13,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,143.71,158.25,295.88,297.36
+2026-12-13,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.53,0.1,30.63,52.02
+2026-12-13,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,11.14,1.12,20.46,28.8
+2026-12-13,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.49,4.23,14.74,20.38
+2026-12-13,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,59.4,76.88,113.99,118.3
+2026-12-13,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.49,4.94,15.08,22.68
+2026-12-13,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,8.44,15.71,21.15
+2026-12-13,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,108.79,113.94,154.15,180.58
+2026-12-13,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,6.73,15.05,19.82
+2026-12-13,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,11.09,16.63,20.77
+2026-12-14,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,78.25,0.02,263.51,449.08
+2026-12-14,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,13.8,0.14,37.66,51.28
+2026-12-14,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,5.91,14.91,17.97
+2026-12-14,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.49,4.07,13.8,19.12
+2026-12-14,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.49,2.83,13.26,22.49
+2026-12-14,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,14.09,1.11,33.27,51.02
+2026-12-14,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,2.06,12.81,20.12
+2026-12-14,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,9.72,4.97,13.95,19.26
+2026-12-14,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.49,3.59,13.59,19.06
+2026-12-14,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,8.34,33.23,50.11
+2026-12-14,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,0.14,33.83,49.67
+2026-12-14,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,12.53,7.83,13.06,15.14
+2026-12-14,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.49,4.44,13.52,19.06
+2026-12-14,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,5.93,14.29,16.73
+2026-12-14,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,0.05,42.74,54.86
+2026-12-14,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.58,52.84,55.12
+2026-12-14,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,190.91,0.02,623.64,734.28
+2026-12-14,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,9.98,4.94,13.64,19.04
+2026-12-14,SKU-1019,Tonic Water 4pk,Beverages,BZ,10.93,0.41,15.57,22.89
+2026-12-14,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,10.6,15.19,20.46
+2026-12-14,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,10.93,5.06,12.86,16.03
+2026-12-14,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.62,9.71,13.22,15.77
+2026-12-14,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.22,1.02,15.08,25.63
+2026-12-14,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,0.41,14.04,19.83
+2026-12-14,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,0.14,35.23,50.63
+2026-12-14,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.49,3.65,13.59,21.29
+2026-12-14,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,8.88,15.47,23.26
+2026-12-14,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,9.98,4.77,13.47,16.97
+2026-12-14,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.49,3.65,13.59,19.06
+2026-12-14,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,18.61,3.19,43.62,64.43
+2026-12-14,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,46.94,64.22,77.23
+2026-12-14,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,5.79,13.49,19.09
+2026-12-14,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,0.1,13.75,20.03
+2026-12-14,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.07,36.56,36.56
+2026-12-14,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,0.41,15.66,24.19
+2026-12-14,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.06,0.53,146.65,304.62
+2026-12-14,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,50.86,3.52,129.6,214.67
+2026-12-14,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,19.18,0.92,46.47,63.5
+2026-12-14,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.53,8.93,15.69,17.98
+2026-12-14,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,6.84,40.7,57.39
+2026-12-14,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,105.4,112.77,193.4,210.2
+2026-12-14,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.53,0.93,25.46,46.38
+2026-12-14,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,0.84,18.25,22.56
+2026-12-14,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.49,3.93,13.41,18.89
+2026-12-14,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,56.01,63.94,89.76,101.81
+2026-12-14,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.72,4.2,13.59,21.08
+2026-12-14,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,6.54,14.22,19.05
+2026-12-14,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,83.47,91.8,126.05,133.43
+2026-12-14,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,6.52,11.72,12.11
+2026-12-14,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.22,9.13,15.36,18.8
+2026-12-15,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,78.8,0.02,258.52,465.72
+2026-12-15,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,14.09,7.22,35.92,49.86
+2026-12-15,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,7.6,14.99,18.24
+2026-12-15,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.72,4.32,15.42,19.17
+2026-12-15,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.49,4.33,13.89,21.43
+2026-12-15,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,14.09,0.05,33.91,51.0
+2026-12-15,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,5.42,15.26,21.6
+2026-12-15,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,10.93,4.9,13.68,19.26
+2026-12-15,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.72,4.32,14.2,19.1
+2026-12-15,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,0.05,34.2,49.32
+2026-12-15,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,0.05,33.83,50.87
+2026-12-15,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.62,8.55,13.04,15.69
+2026-12-15,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.72,5.01,13.81,19.14
+2026-12-15,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,6.37,14.07,16.73
+2026-12-15,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,0.05,42.74,54.55
+2026-12-15,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.58,52.84,55.12
+2026-12-15,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,191.09,0.02,634.17,743.82
+2026-12-15,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,10.93,5.7,13.18,19.26
+2026-12-15,SKU-1019,Tonic Water 4pk,Beverages,BZ,11.14,5.77,15.87,23.06
+2026-12-15,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,11.28,15.38,20.84
+2026-12-15,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,10.93,5.95,13.08,15.81
+2026-12-15,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.62,10.18,13.3,15.85
+2026-12-15,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.22,2.59,15.22,25.52
+2026-12-15,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,6.84,14.58,21.16
+2026-12-15,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.53,0.12,33.87,42.83
+2026-12-15,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.72,4.49,13.89,21.37
+2026-12-15,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,9.17,15.52,23.75
+2026-12-15,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,10.93,5.7,13.08,17.34
+2026-12-15,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.72,4.32,15.14,19.1
+2026-12-15,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,18.61,0.89,43.38,68.3
+2026-12-15,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,44.3,64.14,75.38
+2026-12-15,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,6.02,13.59,19.12
+2026-12-15,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,2.7,14.32,22.13
+2026-12-15,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.75,36.56,36.56
+2026-12-15,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,7.75,15.77,24.36
+2026-12-15,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,48.84,0.53,133.68,294.1
+2026-12-15,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,50.86,0.53,138.09,257.5
+2026-12-15,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,19.18,17.45,40.7,58.82
+2026-12-15,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.53,9.15,15.69,18.36
+2026-12-15,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,0.07,40.46,55.99
+2026-12-15,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,105.95,103.01,188.79,204.33
+2026-12-15,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.05,26.2,45.44
+2026-12-15,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,0.87,18.32,22.53
+2026-12-15,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.49,27.76,27.76,27.76
+2026-12-15,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,60.2,88.45,89.93
+2026-12-15,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,9.72,4.61,13.89,21.21
+2026-12-15,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,6.6,14.09,19.12
+2026-12-15,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,84.02,91.8,121.41,121.41
+2026-12-15,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,6.43,11.97,12.38
+2026-12-15,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.53,9.39,15.5,19.12
+2026-12-16,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,79.33,0.02,283.08,475.15
+2026-12-16,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,12.53,7.11,21.4,24.49
+2026-12-16,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,6.45,15.15,16.96
+2026-12-16,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,9.98,4.91,14.83,17.61
+2026-12-16,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.72,4.39,13.89,19.83
+2026-12-16,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,14.09,6.06,34.5,49.61
+2026-12-16,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,11.14,1.7,12.16,16.09
+2026-12-16,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,10.93,5.63,13.39,18.88
+2026-12-16,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,9.98,5.01,13.89,17.54
+2026-12-16,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,9.27,33.9,46.79
+2026-12-16,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,0.05,34.52,50.87
+2026-12-16,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.62,8.55,13.24,14.8
+2026-12-16,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,9.98,5.36,13.81,17.54
+2026-12-16,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,6.09,14.39,16.37
+2026-12-16,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,8.47,43.4,54.45
+2026-12-16,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,33.49,53.33,55.49
+2026-12-16,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,212.34,30.37,687.42,812.44
+2026-12-16,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,10.93,5.81,13.18,18.66
+2026-12-16,SKU-1019,Tonic Water 4pk,Beverages,BZ,10.93,0.89,12.73,16.37
+2026-12-16,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,11.59,15.74,17.14
+2026-12-16,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,11.14,5.8,13.08,16.72
+2026-12-16,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.62,10.38,12.96,14.2
+2026-12-16,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.22,2.59,15.53,25.76
+2026-12-16,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,2.7,14.46,22.31
+2026-12-16,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.53,8.64,34.27,40.3
+2026-12-16,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,9.72,4.55,14.21,19.73
+2026-12-16,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,12.53,7.94,16.2,22.84
+2026-12-16,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,10.93,5.97,13.08,16.75
+2026-12-16,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,9.98,4.72,15.14,17.5
+2026-12-16,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,21.82,15.99,44.38,63.97
+2026-12-16,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,44.56,64.81,75.74
+2026-12-16,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,6.1,14.13,18.92
+2026-12-16,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,7.35,15.15,21.9
+2026-12-16,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,25.5,19.66,43.54,43.54
+2026-12-16,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,0.94,13.48,17.63
+2026-12-16,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,48.84,0.53,133.88,294.1
+2026-12-16,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,50.86,0.53,138.29,256.48
+2026-12-16,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,19.18,0.92,40.9,59.71
+2026-12-16,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.53,9.07,15.81,16.75
+2026-12-16,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,0.07,40.66,55.86
+2026-12-16,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,108.43,111.53,197.57,209.68
+2026-12-16,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.22,0.05,24.71,46.38
+2026-12-16,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,0.94,18.58,21.65
+2026-12-16,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.72,5.15,13.81,17.43
+2026-12-16,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,59.63,88.73,90.72
+2026-12-16,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,10.93,31.35,31.35,31.35
+2026-12-16,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,7.88,14.5,18.0
+2026-12-16,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,84.55,92.05,120.71,120.71
+2026-12-16,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,6.47,13.79,19.31
+2026-12-16,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.53,9.37,15.62,17.9
+2026-12-17,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,79.33,0.02,290.44,481.56
+2026-12-17,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,12.53,7.43,19.19,25.14
+2026-12-17,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,8.09,14.97,16.7
+2026-12-17,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,10.93,5.26,14.2,17.69
+2026-12-17,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,9.98,4.91,13.89,19.83
+2026-12-17,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,14.09,0.05,35.62,50.87
+2026-12-17,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,5.65,13.07,15.81
+2026-12-17,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,11.14,5.48,13.17,18.66
+2026-12-17,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,10.93,4.83,13.57,17.58
+2026-12-17,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,8.19,34.07,44.92
+2026-12-17,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,14.09,4.73,34.53,49.54
+2026-12-17,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.62,8.65,13.55,14.95
+2026-12-17,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,10.93,5.59,13.17,17.62
+2026-12-17,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,7.64,15.61,16.19
+2026-12-17,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,0.05,42.94,54.94
+2026-12-17,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,29.17,52.55,52.55
+2026-12-17,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,275.97,34.81,816.96,920.64
+2026-12-17,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,11.14,5.67,13.4,18.88
+2026-12-17,SKU-1019,Tonic Water 4pk,Beverages,BZ,10.93,1.23,12.56,16.4
+2026-12-17,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,11.59,16.21,17.14
+2026-12-17,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.22,5.94,13.52,16.81
+2026-12-17,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,10.4,12.83,14.09
+2026-12-17,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.22,2.59,15.03,25.76
+2026-12-17,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,2.7,14.46,22.1
+2026-12-17,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.53,9.4,31.55,38.22
+2026-12-17,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,10.93,5.64,13.86,19.85
+2026-12-17,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.8,9.52,15.38,19.15
+2026-12-17,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,11.14,5.67,13.23,17.36
+2026-12-17,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,10.93,4.83,14.44,17.58
+2026-12-17,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,18.61,15.67,43.58,63.68
+2026-12-17,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,44.56,66.78,75.74
+2026-12-17,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,5.67,14.36,19.14
+2026-12-17,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,7.49,15.62,21.64
+2026-12-17,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.96,37.22,38.87
+2026-12-17,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,0.94,13.48,17.62
+2026-12-17,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,48.84,0.53,147.51,294.1
+2026-12-17,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,49.75,0.53,156.15,296.55
+2026-12-17,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,22.38,20.25,44.01,61.77
+2026-12-17,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,12.53,9.14,16.22,16.88
+2026-12-17,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,0.07,40.66,55.86
+2026-12-17,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,119.21,118.14,211.64,220.45
+2026-12-17,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.53,0.05,26.49,46.38
+2026-12-17,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,0.94,18.68,21.47
+2026-12-17,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,9.98,5.39,13.81,17.43
+2026-12-17,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,57.01,78.61,87.91
+2026-12-17,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,10.93,31.46,31.46,31.46
+2026-12-17,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,7.84,14.61,18.1
+2026-12-17,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,84.55,92.05,118.62,118.91
+2026-12-17,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,6.51,14.01,19.64
+2026-12-17,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.53,9.43,15.7,18.06
+2026-12-18,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,114.35,0.02,391.39,593.6
+2026-12-18,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,12.22,3.9,22.83,33.74
+2026-12-18,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.8,9.7,17.21,20.61
+2026-12-18,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,10.93,5.17,16.33,20.14
+2026-12-18,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,10.93,5.77,15.12,22.44
+2026-12-18,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,14.09,6.68,41.81,58.19
+2026-12-18,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,2.43,15.01,20.32
+2026-12-18,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.22,6.02,15.42,20.22
+2026-12-18,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,10.93,6.72,14.88,20.21
+2026-12-18,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,0.1,43.4,57.44
+2026-12-18,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,14.09,0.14,41.59,59.25
+2026-12-18,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.62,10.68,14.35,14.52
+2026-12-18,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,10.93,5.76,14.93,20.06
+2026-12-18,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,8.07,16.74,19.03
+2026-12-18,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,0.1,53.29,68.49
+2026-12-18,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,41.82,69.18,69.18
+2026-12-18,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,161.63,0.02,853.35,1070.12
+2026-12-18,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.22,6.68,15.19,20.38
+2026-12-18,SKU-1019,Tonic Water 4pk,Beverages,BZ,11.14,1.51,14.66,20.32
+2026-12-18,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,13.21,18.27,19.96
+2026-12-18,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.22,7.04,13.49,15.47
+2026-12-18,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,12.23,14.32,14.56
+2026-12-18,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.53,10.42,19.11,32.63
+2026-12-18,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,3.05,17.08,29.1
+2026-12-18,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,2.14,20.44,29.92
+2026-12-18,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,10.93,5.86,14.51,22.33
+2026-12-18,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.8,7.9,18.13,21.67
+2026-12-18,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.22,7.84,15.27,17.72
+2026-12-18,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,10.93,6.06,15.44,20.33
+2026-12-18,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,19.18,1.83,56.04,76.45
+2026-12-18,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,54.74,104.84,104.84
+2026-12-18,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,9.7,16.31,19.38
+2026-12-18,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,2.09,15.01,19.86
+2026-12-18,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,23.84,46.32,46.9
+2026-12-18,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,1.62,15.03,20.13
+2026-12-18,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.21,1.48,205.83,300.98
+2026-12-18,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,51.82,1.48,179.33,259.32
+2026-12-18,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,18.98,20.17,53.53,64.61
+2026-12-18,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.62,11.85,15.8,15.8
+2026-12-18,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,11.78,51.39,66.48
+2026-12-18,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,143.71,152.36,279.5,293.17
+2026-12-18,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.53,0.1,30.73,54.03
+2026-12-18,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,3.27,20.67,24.61
+2026-12-18,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,10.93,6.47,14.49,20.25
+2026-12-18,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,53.32,63.2,126.47,126.47
+2026-12-18,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,11.14,6.62,14.71,22.53
+2026-12-18,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,10.02,16.45,21.31
+2026-12-18,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,96.53,112.19,148.14,169.71
+2026-12-18,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,8.5,15.19,21.16
+2026-12-18,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.53,11.19,17.16,20.35
+2026-12-19,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,118.21,0.02,391.39,561.9
+2026-12-19,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,12.53,3.9,24.28,32.66
+2026-12-19,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,14.09,9.41,17.36,20.51
+2026-12-19,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,11.14,5.17,16.33,20.59
+2026-12-19,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,10.93,5.17,15.11,22.72
+2026-12-19,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.92,0.1,49.37,63.01
+2026-12-19,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,2.43,17.76,24.63
+2026-12-19,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.22,7.52,13.86,15.36
+2026-12-19,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,11.14,7.21,14.88,20.63
+2026-12-19,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,0.59,43.4,57.44
+2026-12-19,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,14.09,0.14,41.59,60.4
+2026-12-19,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.62,10.68,14.35,14.65
+2026-12-19,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,11.14,6.54,14.76,20.48
+2026-12-19,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,9.74,16.82,19.65
+2026-12-19,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,0.1,53.29,69.64
+2026-12-19,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,34.69,52.04,53.34
+2026-12-19,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,324.82,29.13,974.68,1155.07
+2026-12-19,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.22,8.17,13.7,15.52
+2026-12-19,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.22,2.09,15.28,20.22
+2026-12-19,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,13.26,18.35,20.5
+2026-12-19,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.22,7.82,13.7,14.92
+2026-12-19,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,12.23,14.32,14.53
+2026-12-19,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.53,7.86,21.42,32.63
+2026-12-19,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,3.05,16.98,29.1
+2026-12-19,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,4.12,16.75,21.75
+2026-12-19,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,11.14,7.29,14.71,22.68
+2026-12-19,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.8,11.91,18.14,19.87
+2026-12-19,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.22,7.07,13.49,15.08
+2026-12-19,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.22,6.59,16.15,20.74
+2026-12-19,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,22.39,1.83,56.12,77.6
+2026-12-19,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,51.65,115.46,115.46
+2026-12-19,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,9.54,16.0,20.54
+2026-12-19,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,2.43,15.41,20.65
+2026-12-19,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,22.96,39.36,40.01
+2026-12-19,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,9.49,15.26,19.98
+2026-12-19,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.21,52.37,178.13,280.42
+2026-12-19,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,51.82,21.68,147.56,262.83
+2026-12-19,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,0.63,52.27,60.58
+2026-12-19,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.8,11.85,14.93,15.59
+2026-12-19,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,11.78,51.86,66.48
+2026-12-19,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,141.09,151.87,279.5,291.98
+2026-12-19,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,13.8,0.1,32.93,52.96
+2026-12-19,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,3.27,16.98,19.59
+2026-12-19,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,10.93,29.23,29.23,29.23
+2026-12-19,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,53.32,70.71,117.36,117.36
+2026-12-19,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.22,31.8,31.8,31.8
+2026-12-19,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,10.12,16.36,21.66
+2026-12-19,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,96.53,112.63,149.53,171.87
+2026-12-19,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,9.68,15.4,21.5
+2026-12-19,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,12.53,11.11,17.95,20.86
+2026-12-20,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,102.94,18.27,387.19,432.57
+2026-12-20,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,12.53,4.05,23.55,32.9
+2026-12-20,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,14.09,9.67,17.87,21.63
+2026-12-20,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.22,5.24,17.05,19.25
+2026-12-20,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,11.14,5.17,15.11,22.72
+2026-12-20,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.92,0.1,49.37,56.18
+2026-12-20,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,4.04,17.76,24.63
+2026-12-20,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.22,6.67,14.18,15.36
+2026-12-20,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.22,5.97,15.34,20.62
+2026-12-20,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,11.02,43.69,60.69
+2026-12-20,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,14.09,7.15,41.08,58.19
+2026-12-20,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.62,10.63,14.35,14.65
+2026-12-20,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.22,6.76,15.51,20.54
+2026-12-20,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,9.76,13.54,19.65
+2026-12-20,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,11.25,58.52,71.42
+2026-12-20,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,38.95,52.04,53.34
+2026-12-20,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,190.5,11.97,900.63,900.63
+2026-12-20,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.22,8.16,14.11,15.52
+2026-12-20,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.22,2.43,17.32,24.74
+2026-12-20,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,13.26,14.83,20.5
+2026-12-20,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.22,7.04,14.11,15.34
+2026-12-20,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,12.23,13.13,14.53
+2026-12-20,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.53,10.42,20.19,32.63
+2026-12-20,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.53,10.83,18.66,29.93
+2026-12-20,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,4.12,16.33,21.55
+2026-12-20,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.22,5.17,15.54,22.67
+2026-12-20,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.8,11.91,18.14,19.63
+2026-12-20,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.22,7.92,13.92,14.57
+2026-12-20,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.22,6.96,15.07,15.67
+2026-12-20,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,22.39,1.83,55.83,78.04
+2026-12-20,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,54.95,105.69,105.69
+2026-12-20,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,9.81,16.42,20.54
+2026-12-20,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,6.02,17.93,26.28
+2026-12-20,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,23.84,39.36,40.01
+2026-12-20,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,9.47,15.39,19.19
+2026-12-20,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.21,1.48,172.91,189.16
+2026-12-20,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,51.82,1.48,190.91,216.31
+2026-12-20,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,15.71,50.72,55.99
+2026-12-20,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.8,11.85,14.93,15.59
+2026-12-20,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,0.14,50.57,68.83
+2026-12-20,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,141.09,155.77,282.88,288.06
+2026-12-20,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,13.8,0.1,33.1,52.96
+2026-12-20,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.22,3.27,14.38,19.56
+2026-12-20,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,11.14,7.85,15.1,20.77
+2026-12-20,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,53.32,70.71,116.24,116.24
+2026-12-20,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.22,8.36,13.96,15.19
+2026-12-20,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,7.67,16.57,21.59
+2026-12-20,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,96.53,113.02,148.6,174.48
+2026-12-20,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,7.43,16.38,23.01
+2026-12-20,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.8,12.1,14.39,20.91
+2026-12-21,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,69.59,0.86,201.21,241.16
+2026-12-21,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,13.8,7.57,18.89,24.45
+2026-12-21,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,14.09,8.15,16.67,24.11
+2026-12-21,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.22,5.61,12.5,12.5
+2026-12-21,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.22,5.61,13.6,21.35
+2026-12-21,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.92,7.38,38.21,43.67
+2026-12-21,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,5.76,15.0,22.77
+2026-12-21,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.22,6.06,11.73,13.49
+2026-12-21,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.22,5.61,11.72,12.97
+2026-12-21,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,14.09,8.82,21.01,21.27
+2026-12-21,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,15.92,7.97,39.75,50.54
+2026-12-21,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.62,8.63,12.65,14.87
+2026-12-21,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.22,6.02,11.63,12.97
+2026-12-21,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.22,7.86,13.18,15.14
+2026-12-21,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,11.16,27.47,27.47
+2026-12-21,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.91,45.31,45.31
+2026-12-21,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,89.34,54.5,634.49,638.13
+2026-12-21,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.22,5.66,11.89,13.42
+2026-12-21,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.22,5.74,15.04,23.3
+2026-12-21,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,14.09,11.66,13.4,15.52
+2026-12-21,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.22,6.36,13.88,16.34
+2026-12-21,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,10.47,12.83,15.6
+2026-12-21,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,12.53,2.66,16.37,25.16
+2026-12-21,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.53,9.38,15.57,21.93
+2026-12-21,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,4.28,17.36,21.05
+2026-12-21,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.22,6.18,11.65,13.09
+2026-12-21,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.8,9.73,15.22,17.28
+2026-12-21,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.22,6.07,12.08,13.09
+2026-12-21,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.22,5.99,12.5,12.92
+2026-12-21,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,21.82,15.74,43.67,63.97
+2026-12-21,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,46.19,67.62,74.31
+2026-12-21,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,6.11,14.06,18.7
+2026-12-21,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,7.83,15.21,24.73
+2026-12-21,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.4,31.96,31.96
+2026-12-21,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,7.81,12.6,18.64
+2026-12-21,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.75,0.53,120.15,225.88
+2026-12-21,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,49.75,0.53,151.03,289.69
+2026-12-21,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,14.94,38.79,51.68
+2026-12-21,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.8,9.58,13.19,15.09
+2026-12-21,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,0.07,40.46,60.74
+2026-12-21,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,101.11,109.42,188.6,214.54
+2026-12-21,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,13.8,0.05,26.46,46.91
+2026-12-21,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.53,4.22,13.01,20.28
+2026-12-21,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.22,6.32,13.45,18.98
+2026-12-21,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,58.39,82.41,93.64
+2026-12-21,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.22,5.73,11.65,12.83
+2026-12-21,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.22,6.56,14.44,19.78
+2026-12-21,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,76.54,90.67,116.55,126.28
+2026-12-21,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,8.1,13.88,19.47
+2026-12-21,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.8,9.86,15.88,19.33
+2026-12-22,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,66.69,24.24,156.09,178.76
+2026-12-22,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,13.8,3.72,22.5,25.2
+2026-12-22,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,14.09,8.08,16.15,24.36
+2026-12-22,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.22,5.66,12.9,12.9
+2026-12-22,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.22,5.42,11.79,13.03
+2026-12-22,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.92,0.17,38.86,44.85
+2026-12-22,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,6.81,15.96,22.82
+2026-12-22,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.22,5.64,14.08,18.34
+2026-12-22,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.22,5.66,11.79,12.97
+2026-12-22,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,14.09,3.08,19.96,21.7
+2026-12-22,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,3.72,20.04,26.83
+2026-12-22,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.62,8.92,10.45,13.16
+2026-12-22,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.22,5.43,11.94,12.92
+2026-12-22,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.53,7.86,13.2,15.14
+2026-12-22,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,3.46,27.38,27.89
+2026-12-22,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.58,45.31,45.31
+2026-12-22,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,81.63,4.55,619.26,639.69
+2026-12-22,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.22,6.07,13.64,17.73
+2026-12-22,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.22,5.62,15.57,23.2
+2026-12-22,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.91,11.59,13.75,16.08
+2026-12-22,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.22,7.4,14.36,16.79
+2026-12-22,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,10.45,10.52,13.01
+2026-12-22,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,13.8,2.66,17.63,25.24
+2026-12-22,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,6.45,15.36,24.73
+2026-12-22,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.22,5.05,15.32,24.27
+2026-12-22,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.22,4.83,11.54,13.05
+2026-12-22,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,14.09,10.13,15.99,18.03
+2026-12-22,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.22,6.07,14.92,17.05
+2026-12-22,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.22,6.04,12.66,12.95
+2026-12-22,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,21.82,0.89,43.67,68.36
+2026-12-22,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,45.99,64.87,69.19
+2026-12-22,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,7.86,15.15,17.86
+2026-12-22,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,6.37,15.63,24.75
+2026-12-22,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.4,27.41,29.11
+2026-12-22,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,4.0,13.0,19.79
+2026-12-22,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.75,0.53,120.15,232.84
+2026-12-22,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,49.75,28.5,124.63,240.67
+2026-12-22,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,15.92,13.71,33.98,41.8
+2026-12-22,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.8,9.58,13.19,14.91
+2026-12-22,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,12.59,47.95,61.29
+2026-12-22,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,100.28,108.49,188.6,214.54
+2026-12-22,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,14.09,0.05,26.46,38.65
+2026-12-22,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,12.53,6.14,14.52,25.07
+2026-12-22,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.22,6.35,11.63,12.92
+2026-12-22,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,58.39,82.02,92.9
+2026-12-22,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.22,6.6,11.72,12.96
+2026-12-22,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.53,34.26,34.26,34.26
+2026-12-22,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,76.54,90.49,115.39,123.57
+2026-12-22,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,8.06,14.41,18.28
+2026-12-22,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.8,9.93,15.8,19.02
+2026-12-23,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,69.59,0.86,201.07,201.07
+2026-12-23,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,13.8,3.79,21.97,24.32
+2026-12-23,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,14.09,8.15,16.5,22.49
+2026-12-23,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.22,5.42,14.23,14.23
+2026-12-23,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.22,5.97,12.14,13.03
+2026-12-23,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.92,9.69,33.64,38.69
+2026-12-23,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,7.03,14.81,19.26
+2026-12-23,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.22,6.07,14.86,16.54
+2026-12-23,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.22,5.97,12.23,13.13
+2026-12-23,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,2.99,19.36,20.45
+2026-12-23,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,7.9,18.7,22.14
+2026-12-23,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.62,9.41,10.18,12.12
+2026-12-23,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.22,5.99,12.6,13.03
+2026-12-23,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.53,8.08,13.2,13.57
+2026-12-23,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,3.46,28.64,29.94
+2026-12-23,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,29.17,47.75,47.75
+2026-12-23,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,102.88,4.55,598.11,687.03
+2026-12-23,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.22,6.1,14.92,16.7
+2026-12-23,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.22,6.82,15.77,22.4
+2026-12-23,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.91,11.59,13.59,14.26
+2026-12-23,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.22,6.17,15.65,17.34
+2026-12-23,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,10.4,10.4,12.15
+2026-12-23,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,13.8,2.66,16.55,24.99
+2026-12-23,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,6.82,15.05,19.61
+2026-12-23,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.53,7.42,15.76,22.65
+2026-12-23,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.22,6.04,12.07,13.34
+2026-12-23,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.8,10.2,16.11,17.49
+2026-12-23,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.22,6.17,15.65,17.27
+2026-12-23,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.22,4.84,13.02,13.02
+2026-12-23,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,21.82,16.73,44.74,63.97
+2026-12-23,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,40.85,61.51,69.19
+2026-12-23,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.22,8.95,13.32,13.61
+2026-12-23,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.22,7.98,15.77,23.61
+2026-12-23,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.33,27.47,28.66
+2026-12-23,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,5.62,16.66,22.43
+2026-12-23,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.75,0.53,120.35,246.23
+2026-12-23,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,49.75,16.65,125.8,230.11
+2026-12-23,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,15.92,13.96,34.65,40.77
+2026-12-23,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.8,9.63,13.19,15.19
+2026-12-23,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,14.09,3.69,23.08,30.11
+2026-12-23,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,100.98,110.49,193.88,214.72
+2026-12-23,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,14.09,9.87,30.07,37.64
+2026-12-23,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,13.8,7.11,15.6,23.84
+2026-12-23,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.22,6.35,11.89,12.92
+2026-12-23,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,57.0,76.12,92.9
+2026-12-23,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.22,5.73,14.35,18.44
+2026-12-23,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,12.35,9.43,13.8,14.36
+2026-12-23,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,76.54,90.74,115.51,123.76
+2026-12-23,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,9.19,14.89,16.95
+2026-12-23,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.8,9.84,12.89,16.16
+2026-12-24,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,69.59,0.86,201.27,201.27
+2026-12-24,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,13.8,3.79,18.13,18.7
+2026-12-24,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,14.09,8.16,16.57,22.77
+2026-12-24,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.22,5.42,13.41,17.41
+2026-12-24,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.22,5.42,12.13,13.2
+2026-12-24,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.92,8.52,32.45,32.45
+2026-12-24,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.22,7.03,14.81,18.63
+2026-12-24,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.22,6.9,15.8,17.34
+2026-12-24,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.22,6.82,14.75,18.87
+2026-12-24,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,9.59,15.42,20.17
+2026-12-24,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,6.71,17.29,23.48
+2026-12-24,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.91,9.33,10.03,12.23
+2026-12-24,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.22,6.4,15.61,17.05
+2026-12-24,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.35,8.06,13.84,14.41
+2026-12-24,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,3.46,24.57,30.07
+2026-12-24,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,33.43,48.02,48.02
+2026-12-24,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,77.37,7.57,625.01,684.74
+2026-12-24,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.22,6.11,15.66,17.34
+2026-12-24,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.22,7.04,15.87,22.7
+2026-12-24,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,13.91,9.79,13.59,14.19
+2026-12-24,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.04,7.78,13.77,14.13
+2026-12-24,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,10.4,10.4,12.13
+2026-12-24,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,13.8,2.66,16.28,22.04
+2026-12-24,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.22,7.04,15.04,19.61
+2026-12-24,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,12.53,7.94,16.14,22.84
+2026-12-24,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.22,6.82,14.56,20.04
+2026-12-24,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,14.09,10.48,12.63,17.67
+2026-12-24,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.22,6.11,13.27,15.2
+2026-12-24,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.22,6.45,16.6,17.21
+2026-12-24,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,21.82,19.35,51.07,65.78
+2026-12-24,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,40.85,63.48,69.19
+2026-12-24,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.53,6.4,13.29,13.61
+2026-12-24,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.53,7.04,15.25,20.01
+2026-12-24,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.38,19.66,21.9,23.76
+2026-12-24,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.22,7.04,15.77,22.06
+2026-12-24,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.75,0.73,127.28,208.84
+2026-12-24,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,49.22,17.26,103.44,165.51
+2026-12-24,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,15.92,13.96,34.65,39.11
+2026-12-24,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.62,6.79,13.13,14.98
+2026-12-24,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,3.69,24.31,36.8
+2026-12-24,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,109.15,114.7,207.32,227.09
+2026-12-24,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,12.53,5.42,15.52,24.17
+2026-12-24,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,13.8,7.11,15.27,20.92
+2026-12-24,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.22,6.35,11.98,13.08
+2026-12-24,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,58.83,85.15,93.52
+2026-12-24,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.22,5.72,15.58,18.43
+2026-12-24,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,13.62,9.75,12.83,14.02
+2026-12-24,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,76.54,90.93,112.92,123.76
+2026-12-24,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.22,9.16,15.55,17.2
+2026-12-24,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.8,9.91,12.96,16.3
+2026-12-25,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,72.01,1.74,227.66,227.66
+2026-12-25,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,14.09,5.47,18.2,22.58
+2026-12-25,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,15.92,11.86,19.03,23.24
+2026-12-25,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.04,8.59,15.4,15.56
+2026-12-25,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.22,7.22,16.21,21.37
+2026-12-25,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.92,10.84,40.63,42.29
+2026-12-25,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.53,7.44,18.34,20.91
+2026-12-25,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.22,7.12,16.84,19.2
+2026-12-25,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.22,6.39,16.43,19.06
+2026-12-25,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,6.99,19.04,23.28
+2026-12-25,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,8.29,19.78,25.32
+2026-12-25,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.91,11.05,12.56,14.33
+2026-12-25,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.22,9.52,16.85,19.06
+2026-12-25,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,12.35,9.81,14.65,15.56
+2026-12-25,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,3.74,31.82,42.42
+2026-12-25,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,38.95,59.56,59.56
+2026-12-25,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,174.57,11.97,715.58,949.89
+2026-12-25,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.04,10.98,15.2,15.73
+2026-12-25,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.22,7.44,15.87,21.2
+2026-12-25,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,15.74,14.51,14.51,16.4
+2026-12-25,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.04,10.95,14.23,14.9
+2026-12-25,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,12.23,12.41,13.61
+2026-12-25,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,14.09,12.53,21.2,29.31
+2026-12-25,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.53,7.44,16.84,20.32
+2026-12-25,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,13.8,8.29,18.06,21.67
+2026-12-25,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.22,8.02,16.69,20.28
+2026-12-25,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.91,12.32,14.56,14.91
+2026-12-25,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.04,10.72,14.35,14.99
+2026-12-25,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.22,7.18,14.4,19.32
+2026-12-25,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,15.92,3.74,33.2,43.69
+2026-12-25,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,51.24,92.54,92.54
+2026-12-25,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.35,10.72,13.51,14.67
+2026-12-25,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,12.53,7.44,17.21,22.79
+2026-12-25,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,22.96,26.22,34.45
+2026-12-25,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.53,7.44,17.62,21.11
+2026-12-25,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.21,1.68,171.06,185.84
+2026-12-25,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,51.3,3.99,111.55,111.55
+2026-12-25,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,15.92,3.09,42.96,44.86
+2026-12-25,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.91,12.23,12.59,13.5
+2026-12-25,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,4.0,31.63,43.12
+2026-12-25,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,123.16,152.09,279.44,283.68
+2026-12-25,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,13.8,7.44,18.43,26.25
+2026-12-25,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,13.8,12.13,17.83,20.32
+2026-12-25,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.22,31.29,31.29,31.29
+2026-12-25,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,53.32,67.98,112.55,112.55
+2026-12-25,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.22,9.94,13.68,16.55
+2026-12-25,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,13.62,12.12,12.47,14.81
+2026-12-25,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,97.64,110.67,145.13,162.77
+2026-12-25,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.53,11.18,17.16,20.37
+2026-12-25,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.62,12.1,14.29,14.78
+2026-12-26,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,64.96,1.74,213.59,213.59
+2026-12-26,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,14.09,8.29,19.78,25.21
+2026-12-26,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.91,9.44,15.9,16.11
+2026-12-26,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.04,7.9,15.29,15.29
+2026-12-26,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.22,7.22,16.36,20.88
+2026-12-26,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.92,11.85,40.46,49.03
+2026-12-26,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,12.53,7.44,18.35,21.42
+2026-12-26,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.04,7.33,14.67,15.95
+2026-12-26,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.22,6.61,16.51,19.59
+2026-12-26,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,11.78,18.13,19.78
+2026-12-26,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.8,8.29,19.25,21.91
+2026-12-26,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.91,11.05,12.56,14.33
+2026-12-26,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.22,7.35,16.84,19.51
+2026-12-26,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,13.62,10.09,14.69,15.58
+2026-12-26,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,3.89,27.69,41.07
+2026-12-26,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,38.95,39.03,39.03
+2026-12-26,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,174.74,11.97,675.14,846.71
+2026-12-26,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.04,9.39,15.2,15.97
+2026-12-26,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.53,10.85,17.47,20.76
+2026-12-26,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,15.74,14.5,14.5,16.51
+2026-12-26,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.35,10.81,14.12,14.53
+2026-12-26,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,12.23,12.41,13.61
+2026-12-26,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,13.8,7.44,17.94,21.03
+2026-12-26,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.35,11.12,15.69,17.39
+2026-12-26,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,13.8,8.29,17.87,19.8
+2026-12-26,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.22,6.48,16.42,20.69
+2026-12-26,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.91,12.29,12.48,13.97
+2026-12-26,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.04,10.84,13.34,14.12
+2026-12-26,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.04,9.33,16.08,16.08
+2026-12-26,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,3.89,29.07,42.19
+2026-12-26,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,51.24,87.98,87.98
+2026-12-26,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,12.35,11.64,12.26,13.79
+2026-12-26,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,13.8,7.44,17.94,21.03
+2026-12-26,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,22.57,23.84,26.34,34.45
+2026-12-26,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,12.53,7.44,18.65,21.62
+2026-12-26,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.21,53.42,139.59,191.8
+2026-12-26,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,51.3,3.99,111.55,111.55
+2026-12-26,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,3.4,36.93,40.28
+2026-12-26,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.91,12.23,12.59,13.51
+2026-12-26,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,15.84,32.76,38.58
+2026-12-26,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,113.6,137.16,233.08,233.08
+2026-12-26,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,13.8,7.44,18.25,23.44
+2026-12-26,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,13.8,7.44,17.83,20.76
+2026-12-26,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.22,31.29,31.29,31.29
+2026-12-26,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,53.32,55.79,113.62,113.62
+2026-12-26,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.22,9.58,13.89,16.79
+2026-12-26,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,13.62,12.05,13.12,14.87
+2026-12-26,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,97.64,101.01,141.38,142.3
+2026-12-26,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.53,7.65,17.16,20.8
+2026-12-26,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.62,7.44,14.29,14.7
+2026-12-27,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,64.96,1.79,148.8,148.8
+2026-12-27,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,14.09,8.29,18.85,21.85
+2026-12-27,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.91,9.75,13.27,14.2
+2026-12-27,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.04,7.9,12.5,13.84
+2026-12-27,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.22,6.67,13.53,16.79
+2026-12-27,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,14.09,8.13,19.25,22.49
+2026-12-27,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,13.8,7.44,18.67,19.37
+2026-12-27,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.35,8.67,12.37,13.86
+2026-12-27,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.04,7.05,14.28,15.32
+2026-12-27,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.92,7.44,16.5,21.48
+2026-12-27,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,14.09,9.45,17.24,17.51
+2026-12-27,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.91,11.05,12.56,14.33
+2026-12-27,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.04,7.3,14.5,15.85
+2026-12-27,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,13.62,8.65,13.13,14.01
+2026-12-27,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,13.74,24.09,28.8
+2026-12-27,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,38.66,33.8,37.02,37.02
+2026-12-27,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,325.26,11.97,820.29,833.63
+2026-12-27,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.35,10.72,13.41,14.63
+2026-12-27,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.53,7.44,16.37,19.48
+2026-12-27,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,15.74,14.5,14.5,16.38
+2026-12-27,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.35,10.81,13.23,14.06
+2026-12-27,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,12.23,12.41,13.61
+2026-12-27,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,13.62,11.89,14.44,15.13
+2026-12-27,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,12.35,11.52,14.66,15.4
+2026-12-27,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,13.62,12.09,14.49,14.58
+2026-12-27,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.04,6.7,14.58,17.25
+2026-12-27,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.91,12.29,12.53,13.54
+2026-12-27,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.35,10.84,12.59,13.71
+2026-12-27,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.04,10.67,15.06,15.06
+2026-12-27,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,16.85,25.47,37.21
+2026-12-27,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,53.32,51.03,74.87,74.87
+2026-12-27,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,13.62,11.84,12.26,13.74
+2026-12-27,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,13.62,11.86,14.31,14.77
+2026-12-27,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,19.36,22.95,22.95,22.95
+2026-12-27,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,13.8,7.44,17.94,19.4
+2026-12-27,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,52.21,1.68,171.91,180.43
+2026-12-27,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,51.3,24.72,104.35,104.35
+2026-12-27,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,4.0,35.13,40.58
+2026-12-27,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.91,12.26,12.66,13.35
+2026-12-27,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,8.39,20.02,25.98
+2026-12-27,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,118.08,135.87,233.81,233.81
+2026-12-27,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,13.8,7.44,18.06,21.43
+2026-12-27,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,13.91,12.09,12.1,14.03
+2026-12-27,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.04,7.57,14.77,15.99
+2026-12-27,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,53.32,55.76,97.7,98.99
+2026-12-27,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.04,9.58,14.21,14.84
+2026-12-27,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,13.62,12.15,12.26,14.78
+2026-12-27,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,96.53,100.57,140.56,143.57
+2026-12-27,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,12.35,7.74,15.69,17.33
+2026-12-27,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.91,12.48,12.48,13.89
+2026-12-28,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,61.96,28.36,114.78,114.78
+2026-12-28,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,14.09,7.92,13.85,16.33
+2026-12-28,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,13.91,7.55,10.67,13.05
+2026-12-28,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.35,6.87,9.97,11.87
+2026-12-28,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.35,7.07,12.77,13.95
+2026-12-28,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,14.09,7.81,14.01,15.74
+2026-12-28,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,13.62,7.14,13.65,14.97
+2026-12-28,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.35,6.87,10.03,11.91
+2026-12-28,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.35,5.71,13.2,13.29
+2026-12-28,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.74,9.76,10.86,13.05
+2026-12-28,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.91,7.94,15.08,15.76
+2026-12-28,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.91,9.41,10.03,12.03
+2026-12-28,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.35,6.31,13.2,13.33
+2026-12-28,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,13.62,8.64,9.97,12.02
+2026-12-28,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.92,11.85,16.0,19.35
+2026-12-28,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.9,28.9,28.9
+2026-12-28,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,84.0,4.55,530.96,680.23
+2026-12-28,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.35,6.4,10.29,13.08
+2026-12-28,SKU-1019,Tonic Water 4pk,Beverages,BZ,12.35,7.07,12.55,15.36
+2026-12-28,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,15.74,12.91,12.91,13.12
+2026-12-28,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,12.35,6.38,10.23,13.08
+2026-12-28,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,10.4,10.4,12.05
+2026-12-28,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,13.62,6.83,12.31,15.08
+2026-12-28,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,13.62,7.14,12.96,15.67
+2026-12-28,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,13.62,7.97,13.01,15.41
+2026-12-28,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.35,5.71,12.38,13.29
+2026-12-28,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.91,10.49,10.49,12.2
+2026-12-28,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.35,7.8,9.96,12.87
+2026-12-28,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.35,5.71,12.38,13.29
+2026-12-28,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.52,7.79,14.46,17.79
+2026-12-28,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,40.75,43.12,43.12
+2026-12-28,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,13.62,8.25,10.02,12.86
+2026-12-28,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,13.62,6.87,12.96,15.08
+2026-12-28,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,19.18,19.06,19.06,19.06
+2026-12-28,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,13.62,6.87,12.83,15.08
+2026-12-28,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.75,45.49,108.33,167.8
+2026-12-28,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,49.22,3.65,68.35,101.74
+2026-12-28,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,17.52,14.19,28.53,33.95
+2026-12-28,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.91,10.34,10.34,12.1
+2026-12-28,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.92,8.03,16.81,25.46
+2026-12-28,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,84.84,96.24,153.62,157.04
+2026-12-28,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,13.91,7.14,12.96,15.03
+2026-12-28,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,13.91,10.16,10.23,13.26
+2026-12-28,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.35,6.58,10.52,13.08
+2026-12-28,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,42.65,64.18,74.54
+2026-12-28,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.35,5.96,12.38,13.4
+2026-12-28,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,13.62,9.92,9.97,11.99
+2026-12-28,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,76.54,79.76,101.32,114.02
+2026-12-28,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,13.62,6.88,10.23,13.11
+2026-12-28,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.91,10.71,10.71,12.25
+2026-12-29,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,66.3,28.11,102.88,102.88
+2026-12-29,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.74,9.2,10.65,13.17
+2026-12-29,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,15.74,9.24,10.86,13.17
+2026-12-29,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.35,6.95,9.97,12.15
+2026-12-29,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.35,6.95,9.97,12.15
+2026-12-29,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.74,9.5,10.86,13.5
+2026-12-29,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,13.62,7.57,9.97,12.13
+2026-12-29,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,12.35,7.2,10.03,12.2
+2026-12-29,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.35,6.95,9.97,12.15
+2026-12-29,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.74,10.08,10.86,13.12
+2026-12-29,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.91,8.05,9.97,12.1
+2026-12-29,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.91,9.33,10.03,12.05
+2026-12-29,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.35,7.91,9.97,12.2
+2026-12-29,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,13.62,8.55,9.97,12.1
+2026-12-29,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.74,11.33,11.33,13.5
+2026-12-29,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.72,28.72,28.72
+2026-12-29,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,77.92,52.85,541.23,659.16
+2026-12-29,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,12.35,9.26,10.03,12.3
+2026-12-29,SKU-1019,Tonic Water 4pk,Beverages,BZ,13.62,9.61,9.97,12.22
+2026-12-29,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,15.74,11.74,11.74,13.12
+2026-12-29,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,13.62,9.42,9.97,12.23
+2026-12-29,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,10.4,10.4,12.05
+2026-12-29,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,13.62,10.4,10.4,12.03
+2026-12-29,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,13.62,9.61,9.97,12.15
+2026-12-29,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,13.91,10.12,10.12,12.2
+2026-12-29,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.35,8.99,9.97,12.15
+2026-12-29,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.91,11.4,11.4,12.1
+2026-12-29,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,12.35,9.26,9.97,12.2
+2026-12-29,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.35,9.06,9.97,12.15
+2026-12-29,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.34,13.6,13.6,13.6
+2026-12-29,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,40.42,42.86,42.86
+2026-12-29,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,13.62,9.63,10.03,12.29
+2026-12-29,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,13.62,9.9,9.97,11.97
+2026-12-29,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,19.18,19.21,19.21,19.21
+2026-12-29,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,13.62,9.84,9.97,12.13
+2026-12-29,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.22,40.03,42.86,46.03
+2026-12-29,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,49.22,17.77,44.39,54.66
+2026-12-29,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,15.74,13.53,13.53,17.63
+2026-12-29,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.91,10.35,10.35,12.1
+2026-12-29,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.74,13.21,13.21,17.53
+2026-12-29,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,84.02,95.11,153.17,153.17
+2026-12-29,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,13.91,11.45,11.45,12.05
+2026-12-29,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,13.91,10.16,10.16,12.05
+2026-12-29,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.35,9.26,9.97,12.2
+2026-12-29,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,40.66,47.31,54.12
+2026-12-29,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.35,9.3,9.97,12.14
+2026-12-29,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,13.62,10.34,10.34,12.2
+2026-12-29,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,76.54,79.39,103.91,112.74
+2026-12-29,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,13.62,9.86,9.97,12.14
+2026-12-29,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.91,10.64,10.64,12.14
+2026-12-30,SKU-1001,Organic Whole Milk 1L,Fresh & Dairy,AZ,66.3,28.13,108.99,108.99
+2026-12-30,SKU-1002,Greek Yogurt 500g,Fresh & Dairy,BZ,15.74,9.21,10.65,13.17
+2026-12-30,SKU-1003,Free-Range Eggs 10pk,Fresh & Dairy,BY,15.74,9.24,10.86,13.17
+2026-12-30,SKU-1004,Sourdough Bread 400g,Fresh & Dairy,CY,12.35,7.02,9.97,12.15
+2026-12-30,SKU-1005,Fresh Mozzarella 250g,Fresh & Dairy,CY,12.35,7.02,9.97,12.15
+2026-12-30,SKU-1006,Avocado Hass 2pk,Fresh & Dairy,BZ,15.74,9.5,10.86,13.5
+2026-12-30,SKU-1007,Baby Spinach 200g,Fresh & Dairy,CZ,13.62,7.86,9.97,12.06
+2026-12-30,SKU-1008,Cold-Pressed Orange Juice 1L,Fresh & Dairy,CY,13.62,7.37,10.03,12.2
+2026-12-30,SKU-1009,Atlantic Salmon Fillet 300g,Fresh & Dairy,CY,12.35,7.02,9.97,12.15
+2026-12-30,SKU-1010,Artisan Butter 250g,Fresh & Dairy,BZ,15.74,10.08,10.86,13.45
+2026-12-30,SKU-1011,Sparkling Mineral Water 6pk,Beverages,BZ,13.91,8.05,9.97,12.1
+2026-12-30,SKU-1012,Cold Brew Coffee 250ml,Beverages,CX,13.91,9.33,10.03,12.05
+2026-12-30,SKU-1013,Sugar-Free Cola 1.5L,Beverages,CY,12.35,7.98,9.97,12.2
+2026-12-30,SKU-1014,Matcha Green Tea 12pk,Beverages,CY,13.62,8.83,9.97,12.1
+2026-12-30,SKU-1015,Oat Milk Barista 1L,Beverages,BZ,15.74,11.33,11.33,13.5
+2026-12-30,SKU-1016,Electrolyte Sports Drink 500ml,Beverages,AY,37.42,28.97,28.97,28.97
+2026-12-30,SKU-1017,Kombucha Ginger 330ml,Beverages,AZ,95.57,55.43,590.17,708.81
+2026-12-30,SKU-1018,Specialty Roast Beans 500g,Beverages,CY,13.62,9.43,10.03,12.3
+2026-12-30,SKU-1019,Tonic Water 4pk,Beverages,BZ,13.62,9.41,9.97,12.23
+2026-12-30,SKU-1020,Almond Milk Unsweetened 1L,Beverages,CY,15.74,11.74,11.74,13.12
+2026-12-30,SKU-1021,Extra Virgin Olive Oil 1L,Pantry Staples,CY,13.62,9.62,9.97,12.12
+2026-12-30,SKU-1022,Jasmine Rice 2kg,Pantry Staples,BX,13.91,10.4,10.4,12.05
+2026-12-30,SKU-1023,Whole Wheat Pasta 500g,Pantry Staples,BZ,13.91,10.4,10.4,12.15
+2026-12-30,SKU-1024,Red Lentils 1kg,Pantry Staples,BZ,13.62,9.61,9.97,12.15
+2026-12-30,SKU-1025,Crushed Tomatoes 400g,Pantry Staples,BZ,13.91,10.12,10.12,12.2
+2026-12-30,SKU-1026,Chickpeas Organic 800g,Pantry Staples,CY,12.35,9.06,9.97,12.15
+2026-12-30,SKU-1027,Raw Flower Honey 450g,Pantry Staples,BX,13.91,10.41,10.41,12.1
+2026-12-30,SKU-1028,Sea Salt Grinder 200g,Pantry Staples,CY,13.62,9.43,9.97,12.2
+2026-12-30,SKU-1029,Peanut Butter Crunchy 350g,Pantry Staples,CY,12.35,9.06,9.97,12.15
+2026-12-30,SKU-1030,Rolled Oats 1kg,Pantry Staples,AZ,17.34,13.85,13.85,13.85
+2026-12-30,SKU-1031,Dark Chocolate 70% 100g,Snacks & Confectionery,AX,50.86,40.67,42.86,42.86
+2026-12-30,SKU-1032,Roasted Almonds 200g,Snacks & Confectionery,CY,13.62,9.63,10.03,12.29
+2026-12-30,SKU-1033,Sea Salt Kettle Chips 150g,Snacks & Confectionery,BZ,13.62,10.1,10.1,12.05
+2026-12-30,SKU-1034,Protein Bar Hazelnut 60g,Snacks & Confectionery,BY,19.18,19.81,19.81,19.81
+2026-12-30,SKU-1035,Dried Mango Slices 150g,Snacks & Confectionery,CZ,13.62,10.04,10.04,12.06
+2026-12-30,SKU-1036,Salted Pretzels 200g,Snacks & Confectionery,AZ,49.22,40.29,42.86,46.03
+2026-12-30,SKU-1037,Pistachio Kernel Pack 180g,Snacks & Confectionery,AZ,49.22,18.02,44.39,54.7
+2026-12-30,SKU-1038,Rice Cakes Multigrain 130g,Snacks & Confectionery,BZ,15.74,13.78,13.78,17.58
+2026-12-30,SKU-1039,Gummy Bears Classic 180g,Snacks & Confectionery,BX,13.91,10.35,10.35,12.1
+2026-12-30,SKU-1040,Trail Mix Energy 250g,Snacks & Confectionery,BZ,15.74,13.21,13.21,17.2
+2026-12-30,SKU-1041,Liquid Laundry Detergent 2L,Personal Care & Household,AY,83.89,91.21,148.2,148.2
+2026-12-30,SKU-1042,Bamboo Toilet Paper 12pk,Personal Care & Household,AZ,13.91,11.45,11.45,12.05
+2026-12-30,SKU-1043,Dishwasher Pods 30pk,Personal Care & Household,AZ,13.91,10.46,10.46,12.05
+2026-12-30,SKU-1044,Herbal Shampoo 400ml,Personal Care & Household,CY,12.35,9.33,9.97,12.2
+2026-12-30,SKU-1045,Sensitive Body Wash 500ml,Personal Care & Household,AY,50.86,40.92,47.98,54.12
+2026-12-30,SKU-1046,Paper Towels Mega 4pk,Personal Care & Household,CY,12.35,9.48,9.97,12.14
+2026-12-30,SKU-1047,Multipurpose Surface Cleaner 750ml,Personal Care & Household,CY,13.91,10.34,10.34,12.2
+2026-12-30,SKU-1048,Fluoride Toothpaste 100ml,Personal Care & Household,AX,76.54,79.65,104.03,115.64
+2026-12-30,SKU-1049,Hand Sanitizer Gel 250ml,Personal Care & Household,BY,13.62,9.86,9.97,12.14
+2026-12-30,SKU-1050,Moisturizing Hand Soap 500ml,Personal Care & Household,AY,13.91,10.64,10.64,12.14

@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.forecasting.features import build_complete_daily_panel
+from src.forecasting.future import forecast_future_horizon
 from src.inventory.policy import compute_inventory_policies
 from src.inventory.simulator import run_portfolio_simulation, simulate_sku_policy
 from src.inventory.visualize_phase3 import (
@@ -54,6 +55,17 @@ def run_phase3(
     )
     sku_sim_df.to_csv(processed_dir / "phase3_simulation_results.csv", index=False)
     portfolio_summary_df.to_csv(processed_dir / "phase3_portfolio_summary.csv", index=False)
+
+    # 4b. Production forward forecast (next 30 days beyond max history date)
+    future_daily_df, future_action_plan_df = forecast_future_horizon(
+        panel_df=panel_df,
+        sku_catalog=sku_catalog,
+        policies_df=policies_df,
+        horizon_days=30,
+        promo_plan_flag=0,
+    )
+    future_daily_df.to_csv(processed_dir / "phase4_future_forecast_daily.csv", index=False)
+    future_action_plan_df.to_csv(processed_dir / "phase4_future_action_plan.csv", index=False)
 
     # 5. Select top-saving AZ/A SKU for trajectory visualization
     az_candidates = sku_sim_df[sku_sim_df["abc_xyz_class"].isin(["AZ", "AY", "AX"])]
