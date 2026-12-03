@@ -5,3 +5,4 @@ __pycache__/
 .DS_Store
 .env
 data/processed/*.db
+data/external/online_retail_real.csv

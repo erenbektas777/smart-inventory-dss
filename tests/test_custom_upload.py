@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -11,6 +13,7 @@ from src.data.custom_upload import (
     auto_detect_columns,
     run_custom_pipeline,
 )
+from src.validate_external_csv import validate_external_dataset
 
 
 def test_auto_detect_columns_matches_common_retail_schemas() -> None:
@@ -111,3 +114,25 @@ def test_run_custom_pipeline_rejects_too_short_history() -> None:
 
     with pytest.raises(ValueError, match="at least 45 calendar days"):
         run_custom_pipeline(daily_sales, catalog)
+
+
+def test_validate_external_dataset_passes_all_five_checks(tmp_path: Path) -> None:
+    rng = np.random.default_rng(123)
+    dates = pd.date_range("2026-01-01", periods=100, freq="D")
+    rows = []
+    for sku, base, price in [("S-1", 40, 50.0), ("S-2", 15, 30.0), ("S-3", 5, 20.0)]:
+        for d in dates:
+            rows.append(
+                {
+                    "InvoiceDate": d.strftime("%Y-%m-%d"),
+                    "StockCode": sku,
+                    "Quantity": int(rng.poisson(base)),
+                    "UnitPrice": price,
+                }
+            )
+    csv_path = tmp_path / "ext.csv"
+    pd.DataFrame(rows).to_csv(csv_path, index=False)
+
+    report = validate_external_dataset(csv_path, max_skus=10, n_simulations=20)
+    assert report["all_passed"] is True
+    assert len(report["checks"]) == 5
