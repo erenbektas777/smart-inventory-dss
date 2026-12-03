@@ -1,5 +1,10 @@
 # SmartStock AI — Demand Forecasting & Inventory Decision Support System
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://smartstockproject.streamlit.app/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+
+> **Try the Live App:** [https://smartstockproject.streamlit.app/](https://smartstockproject.streamlit.app/)
+
 End-to-end Industrial Engineering & Data Science portfolio project combining **data engineering (Python + SQL)**, **probabilistic machine learning demand forecasting**, **stochastic inventory optimization & Monte Carlo simulation**, **Mixed-Integer Linear Programming (MILP) budget/MOQ optimization**, and an **interactive 5-tab Streamlit decision dashboard**.
 
 ---
