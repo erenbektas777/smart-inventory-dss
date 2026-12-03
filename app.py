@@ -125,8 +125,7 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
 
 def main() -> None:
     """Render the 4-tab SmartStock AI Streamlit application."""
-    st.title("SmartStock AI — Demand Forecasting & Inventory Decision Support")
-    st.caption("ITU Industrial Engineering Portfolio Project | ML Forecasting + Stochastic (s, S) Optimization + Monte Carlo")
+    st.title("SmartStock AI")
 
     st.sidebar.header("Data Source")
     data_source = st.sidebar.radio(
