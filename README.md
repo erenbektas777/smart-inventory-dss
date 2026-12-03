@@ -17,22 +17,57 @@ End-to-end Industrial Engineering & Data Science portfolio project combining **d
   Phase 3: Inventory Optimization (Safety Stock, ROP, Monte Carlo) [COMPLETE]
         │
         ▼
-  Phase 4: Streamlit Decision Dashboard & AI Operations Assistant
+  Phase 4: Streamlit Decision Dashboard & AI Operations Assistant [COMPLETE]
 ```
 
-## Phase 1–3 Highlights
-- **Phase 1 (Data & ABC-XYZ):** Reproducible 50-SKU dataset, automated cleaning, SQLite SQL warehouse, and 9-cell ABC-XYZ segmentation.
-- **Phase 2 (Demand Forecasting):** Leakage-free temporal feature engineering and 60-day holdout comparison (`HistGradientBoostingRegressor` vs. `Seasonal Naive`, `MA-7`, `MA-28`) using `WAPE`, `MAE`, `RMSE`, and `Bias`.
-- **Phase 3 (IE Optimization & Simulation):** ABC-XYZ tailored `(s, S)` policies with dynamic Safety Stock (demand + lead-time uncertainty) validated through Common-Random-Numbers Monte Carlo simulation (200 runs/SKU).
+## Key Verified Results
+
+| Area | Metric | Baseline | SmartStock AI | Impact |
+| :--- | :--- | :---: | :---: | :--- |
+| **ABC-XYZ Segmentation** | Pareto Concentration | — | 13 A-SKUs (26%) | **81.11%** of total revenue |
+| **Demand Forecasting (60d)** | Overall WAPE | 118.78% (Seasonal Naive) | **87.96%** (`HistGBM`) | **-30.82 pp** error reduction |
+| **Inventory Simulation (60d)** | Total Portfolio Cost | 422,984.71 | **355,115.43** | **-16.05%** (`67,869.28` saved) |
+| **Service Level (60d)** | Avg Fill Rate | 92.95% | **94.95%** | **+2.00 pp** higher availability |
+| **Stockout Risk (60d)** | Stockout Day Rate | 3.13% | **2.39%** | **-23.6%** fewer stockout days |
 
 ## Quickstart
 
 ```bash
-# Run Phases 1, 2, and 3 pipelines
+# 1. Run the 4-phase analytical pipeline (optional; outputs are pre-generated)
 python3 -m src.run_phase1
 python3 -m src.run_phase2
 python3 -m src.run_phase3
 
-# Run all unit tests
+# 2. Launch the interactive Streamlit Decision Dashboard
+streamlit run app.py
+
+# 3. Run the automated test suite (18 tests)
 pytest -v
+```
+
+## Project Structure
+
+```text
+smart-inventory-dss/
+├── app.py                              # 4-tab Streamlit + Plotly Decision Dashboard
+├── README.md
+├── docs/
+│   ├── CV_AND_INTERVIEW_GUIDE.md       # Ready-to-use CV bullets & IE interview Q&A
+│   └── superpowers/
+│       ├── specs/2026-12-03-smart-inventory-dss-design.md
+│       └── plans/
+├── src/
+│   ├── data/                           # Dataset generator, cleaning, SQLite warehouse
+│   ├── analytics/                      # ABC-XYZ segmentation & Phase 1 charts
+│   ├── forecasting/                    # Temporal features, Baselines vs HistGBM, metrics
+│   ├── inventory/                      # (s, S) Safety Stock/ROP & Monte Carlo simulator
+│   ├── assistant/                      # Grounded bilingual AI Operations Assistant
+│   ├── run_phase1.py
+│   ├── run_phase2.py
+│   └── run_phase3.py
+├── tests/                              # 18 pytest unit & integration tests
+├── data/
+│   ├── raw/
+│   └── processed/
+└── reports/figures/                    # 7 publication-ready PNG figures
 ```
