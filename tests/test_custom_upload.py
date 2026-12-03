@@ -96,7 +96,7 @@ def test_run_custom_pipeline_end_to_end_short_dataset() -> None:
     assert expected_keys.issubset(res.keys())
     assert len(res["abc_xyz"]) == 3
     assert len(res["portfolio_summary"]) == 2
-    assert len(res["model_comp"]) == 4
+    assert len(res["model_comp"]) == 5
 
 
 def test_run_custom_pipeline_rejects_too_short_history() -> None:

@@ -13,7 +13,12 @@ from src.forecasting.features import (
     temporal_train_test_split,
 )
 from src.forecasting.metrics import evaluate_by_group, evaluate_forecasts
-from src.forecasting.models import predict_baselines, train_and_predict_ml
+from src.forecasting.models import (
+    predict_baselines,
+    select_auto_champion_per_sku,
+    train_and_predict_ml,
+    train_quantile_forecasts,
+)
 from src.forecasting.visualize_phase2 import (
     plot_actual_vs_forecast,
     plot_feature_importance,
@@ -56,21 +61,28 @@ def run_phase2(base_dir: Path | None = None, test_days: int = 60) -> dict:
     featured_df = create_forecast_features(panel_df)
     train_df, test_df = temporal_train_test_split(featured_df, test_days=test_days)
 
-    # 3. Baselines & ML predictions
+    # 3. Baselines, ML, Quantiles, and Auto-Champion
     test_preds = predict_baselines(test_df)
     ml_preds, _, importance_df = train_and_predict_ml(train_df, test_df, random_state=42)
     test_preds["pred_ml"] = ml_preds
+
+    quantile_df = train_quantile_forecasts(train_df, test_df, random_state=42)
+    for col in quantile_df.columns:
+        test_preds[col] = quantile_df[col].to_numpy()
+
+    test_preds, sku_champions_df = select_auto_champion_per_sku(train_df, test_preds, val_days=30, random_state=42)
 
     # 4. Merge ABC-XYZ segments
     seg_cols = abc_xyz_df[["sku_id", "abc_class", "xyz_class", "abc_xyz_class"]].drop_duplicates("sku_id")
     test_preds = test_preds.merge(seg_cols, on="sku_id", how="left")
 
-    # 5. Evaluate all 4 models overall and by ABC class
+    # 5. Evaluate all models overall and by ABC class
     model_cols = {
         "Seasonal Naive (Lag-7)": "pred_seasonal_naive",
         "Moving Average (7-Day)": "pred_ma7",
         "Moving Average (28-Day)": "pred_ma28",
         "ML (HistGradientBoosting)": "pred_ml",
+        "Auto-Champion (Per-SKU)": "pred_champion",
     }
     comp_rows = [
         {"model": name, **evaluate_forecasts(test_preds["units_sold"], test_preds[col])}
@@ -112,6 +124,7 @@ def run_phase2(base_dir: Path | None = None, test_days: int = 60) -> dict:
     sku_summary_df.to_csv(processed_dir / "sku_forecast_summary.csv", index=False)
     test_preds.to_csv(processed_dir / "phase2_test_predictions.csv", index=False)
     importance_df.to_csv(processed_dir / "phase2_feature_importance.csv", index=False)
+    sku_champions_df.to_csv(processed_dir / "phase2_sku_champions.csv", index=False)
 
     # 8. Generate Phase 2 charts
     sample_skus = _select_sample_skus(abc_xyz_df)

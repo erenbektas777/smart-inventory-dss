@@ -13,7 +13,12 @@ from src.forecasting.features import (
     temporal_train_test_split,
 )
 from src.forecasting.metrics import evaluate_forecasts
-from src.forecasting.models import predict_baselines, train_and_predict_ml
+from src.forecasting.models import (
+    predict_baselines,
+    select_auto_champion_per_sku,
+    train_and_predict_ml,
+    train_quantile_forecasts,
+)
 from src.inventory.policy import compute_inventory_policies
 from src.inventory.simulator import run_portfolio_simulation
 
@@ -27,6 +32,47 @@ AUTO_DETECT_PATTERNS: dict[str, tuple[str, ...]] = {
     "promo_flag": ("promo_flag", "promo", "discount", "campaign", "kampanya"),
     "unit_cost": ("unit_cost", "cost", "cogs", "maliyet"),
 }
+
+NON_INVENTORY_SKU_CODES: set[str] = {
+    "M",
+    "DOT",
+    "POST",
+    "D",
+    "C2",
+    "BANK CHARGES",
+    "AMAZONFEE",
+    "CRUK",
+    "PADS",
+    "S",
+    "B",
+}
+
+NON_INVENTORY_KEYWORDS: tuple[str, ...] = (
+    "postage",
+    "manual",
+    "shipping",
+    "freight",
+    "discount",
+    "bank charge",
+    "delivery charge",
+    "adjustment",
+    "voucher",
+    "gift card",
+    "amazon fee",
+    "samples",
+)
+
+
+def filter_non_inventory_skus(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Remove non-physical service, postage, fee, and manual adjustment rows."""
+    code_mask = df["sku_id"].astype(str).str.strip().str.upper().isin(NON_INVENTORY_SKU_CODES)
+    name_lower = df["sku_name"].astype(str).str.lower()
+    kw_mask = pd.Series(False, index=df.index)
+    for kw in NON_INVENTORY_KEYWORDS:
+        kw_mask = kw_mask | name_lower.str.contains(kw, regex=False, na=False)
+    drop_mask = code_mask | kw_mask
+    removed_count = int(drop_mask.sum())
+    return df[~drop_mask].copy(), removed_count
 
 
 def auto_detect_columns(df: pd.DataFrame) -> dict[str, str | None]:
@@ -63,6 +109,7 @@ def adapt_uploaded_csv(
     default_stockout_penalty: float = 0.35,
     default_shelf_life: int = 90,
     max_skus: int = 100,
+    exclude_non_inventory: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Normalize an external retail CSV into raw_sales and sku_catalog DataFrames."""
     required = ("date", "sku_id", "units_sold", "unit_price")
@@ -106,6 +153,9 @@ def adapt_uploaded_csv(
     df = df[(df["sku_id"] != "") & (df["sku_id"].str.lower() != "nan")]
     df = df[df["unit_price"] > 0]
     df = df[df["units_sold"].isna() | (df["units_sold"] >= 0)].copy()
+
+    if exclude_non_inventory and not df.empty:
+        df, _ = filter_non_inventory_skus(df)
 
     if df.empty:
         raise ValueError("No valid sales rows remain after parsing dates, prices, and quantities.")
@@ -190,6 +240,12 @@ def run_custom_pipeline(
     ml_preds, _, importance_df = train_and_predict_ml(train_df, test_df, random_state=42)
     test_preds["pred_ml"] = ml_preds
 
+    quantile_df = train_quantile_forecasts(train_df, test_df, random_state=42)
+    for col in quantile_df.columns:
+        test_preds[col] = quantile_df[col].to_numpy()
+
+    test_preds, sku_champions_df = select_auto_champion_per_sku(train_df, test_preds, val_days=30, random_state=42)
+
     seg_cols = abc_xyz_df[["sku_id", "abc_class", "xyz_class", "abc_xyz_class"]].drop_duplicates("sku_id")
     test_preds = test_preds.merge(seg_cols, on="sku_id", how="left")
 
@@ -198,6 +254,7 @@ def run_custom_pipeline(
         "Moving Average (7-Day)": "pred_ma7",
         "Moving Average (28-Day)": "pred_ma28",
         "ML (HistGradientBoosting)": "pred_ml",
+        "Auto-Champion (Per-SKU)": "pred_champion",
     }
     model_comp = pd.DataFrame(
         [
@@ -239,11 +296,13 @@ def run_custom_pipeline(
     )
 
     return {
+        "clean_sales": clean_sales,
         "abc_xyz": abc_xyz_df,
         "model_comp": model_comp,
         "test_preds": test_preds,
         "feat_imp": importance_df,
         "forecast_summary": forecast_summary,
+        "sku_champions": sku_champions_df,
         "policies": policies_df,
         "sim_results": sim_results,
         "portfolio_summary": portfolio_summary,

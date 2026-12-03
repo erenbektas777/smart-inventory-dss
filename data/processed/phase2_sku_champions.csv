@@ -1,0 +1,51 @@
+sku_id,champion_model,val_mae
+SKU-1001,ML (HistGradientBoosting),167.0648
+SKU-1002,ML (HistGradientBoosting),21.2431
+SKU-1003,Moving Average (28-Day),3.7607
+SKU-1004,Moving Average (28-Day),1.1286
+SKU-1005,Moving Average (28-Day),1.5464
+SKU-1006,Moving Average (28-Day),13.2536
+SKU-1007,Moving Average (28-Day),4.481
+SKU-1008,Moving Average (28-Day),1.5476
+SKU-1009,Moving Average (7-Day),1.4143
+SKU-1010,Moving Average (28-Day),9.9905
+SKU-1011,Moving Average (7-Day),8.6238
+SKU-1012,Moving Average (28-Day),2.8988
+SKU-1013,Moving Average (7-Day),1.3619
+SKU-1014,Moving Average (28-Day),2.0988
+SKU-1015,Moving Average (7-Day),17.2905
+SKU-1016,Moving Average (7-Day),13.2429
+SKU-1017,ML (HistGradientBoosting),302.6279
+SKU-1018,Moving Average (28-Day),2.8488
+SKU-1019,Seasonal Naive (Lag-7),8.5667
+SKU-1020,Moving Average (7-Day),4.0952
+SKU-1021,Moving Average (7-Day),1.1952
+SKU-1022,Moving Average (28-Day),3.4643
+SKU-1023,Moving Average (28-Day),4.2464
+SKU-1024,Moving Average (7-Day),3.381
+SKU-1025,ML (HistGradientBoosting),18.4511
+SKU-1026,Moving Average (28-Day),0.6012
+SKU-1027,Moving Average (28-Day),2.8655
+SKU-1028,Moving Average (28-Day),1.6036
+SKU-1029,Moving Average (7-Day),1.4143
+SKU-1030,ML (HistGradientBoosting),26.4434
+SKU-1031,ML (HistGradientBoosting),10.845
+SKU-1032,Moving Average (28-Day),1.8429
+SKU-1033,Moving Average (7-Day),5.3381
+SKU-1034,ML (HistGradientBoosting),7.9043
+SKU-1035,Moving Average (28-Day),2.1321
+SKU-1036,Moving Average (7-Day),34.5286
+SKU-1037,Moving Average (7-Day),35.0571
+SKU-1038,Moving Average (28-Day),14.6262
+SKU-1039,Moving Average (7-Day),2.6714
+SKU-1040,Moving Average (7-Day),10.0333
+SKU-1041,ML (HistGradientBoosting),71.4544
+SKU-1042,ML (HistGradientBoosting),17.638
+SKU-1043,Moving Average (28-Day),9.9238
+SKU-1044,Moving Average (7-Day),1.0952
+SKU-1045,ML (HistGradientBoosting),17.2379
+SKU-1046,Moving Average (28-Day),1.3107
+SKU-1047,Moving Average (28-Day),1.906
+SKU-1048,ML (HistGradientBoosting),31.0531
+SKU-1049,Moving Average (7-Day),2.5762
+SKU-1050,Moving Average (7-Day),2.219

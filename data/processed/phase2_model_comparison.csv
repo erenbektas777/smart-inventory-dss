@@ -1,4 +1,5 @@
 model,mae,rmse,wape_pct,bias_pct
+Auto-Champion (Per-SKU),23.5374,107.4178,86.7088,-16.8265
 ML (HistGradientBoosting),23.8762,107.1713,87.9569,-13.8494
 Moving Average (28-Day),25.2653,105.6653,93.0741,-2.8113
 Moving Average (7-Day),26.7815,113.3438,98.6598,-1.1809

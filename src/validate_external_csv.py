@@ -59,15 +59,15 @@ def validate_external_dataset(
         }
     )
 
-    # Check 2: ABC Pareto Cross-Check
+    # Check 2: ABC Pareto Cross-Check (against cleaned sales)
     abc_df = res["abc_xyz"]
+    clean_df = res["clean_sales"]
     rev_share_sum = float(abc_df["revenue_share"].sum() * 100.0)
     top3_abc = abc_df.sort_values("total_revenue", ascending=False)["sku_id"].head(3).tolist()
     direct_rev = (
-        daily_sales.assign(_rev=daily_sales["units_sold"] * daily_sales["unit_price"])
-        .groupby("sku_id", as_index=False)["_rev"]
+        clean_df.groupby("sku_id", as_index=False)["revenue"]
         .sum()
-        .sort_values("_rev", ascending=False)
+        .sort_values("revenue", ascending=False)
     )
     top3_direct = direct_rev["sku_id"].head(3).tolist()
     c2_pass = abs(rev_share_sum - 100.0) < 0.1 and top3_abc == top3_direct

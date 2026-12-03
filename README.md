@@ -21,8 +21,10 @@ End-to-end Industrial Engineering & Data Science portfolio project combining **d
 ```
 
 ## Features
-- **Bring Your Own CSV (Live Upload & Column Mapping):** Upload any external retail/e-commerce sales CSV via the Streamlit sidebar, auto-map arbitrary column names, set default IE parameters, and run the full Phase 1–3 pipeline live in memory.
-- **4-Tab Decision Dashboard & AI Operations Assistant:** Executive KPIs, ML vs. Baseline forecast plots, live What-If scenario simulator, and bilingual natural-language operations Q&A.
+- **Bring Your Own CSV & Real-Data Hygiene:** Upload any external retail/e-commerce sales CSV via the Streamlit sidebar, auto-map arbitrary column names, automatically filter non-inventory/service rows (postage, fees, manual adjustments), and run the full pipeline live in memory.
+- **Probabilistic Quantile Forecasting & Auto-Champion:** Trains `P50/P90/P95` quantile `HistGradientBoosting` models and automatically selects the lowest-MAE champion model per SKU on a leakage-free internal validation window.
+- **Budget & MOQ MILP Optimizer (Operations Research):** Uses `scipy.optimize.milp` to maximize protected stockout value under purchasing budget caps and supplier Minimum Order Quantities (MOQ).
+- **5-Tab Decision Dashboard & AI Operations Assistant:** Executive KPIs, ML + Quantile forecast plots, live What-If scenario simulator, bilingual operations Q&A, and MILP purchase order planner.
 
 ## Key Verified Results
 

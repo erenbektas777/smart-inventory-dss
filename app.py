@@ -11,6 +11,7 @@ import streamlit as st
 
 from src.assistant.ops_assistant import answer_operations_question
 from src.data.custom_upload import adapt_uploaded_csv, auto_detect_columns, run_custom_pipeline
+from src.inventory.budget_optimizer import optimize_budget_constrained_orders
 from src.inventory.policy import calculate_safety_stock
 from src.inventory.simulator import simulate_sku_policy
 
@@ -181,12 +182,13 @@ def main() -> None:
     selected_label = st.sidebar.selectbox("Inspect SKU", sku_options)
     selected_sku_id = selected_label.split(" — ")[0]
 
-    tab1, tab2, tab3, tab4 = st.tabs(
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(
         [
             "Executive Overview",
             "Demand Forecasting",
             "What-If Scenario Simulator",
             "AI Operations Assistant",
+            "Budget & MOQ Optimizer (OR)",
         ]
     )
 
@@ -254,11 +256,37 @@ def main() -> None:
     # TAB 2: DEMAND FORECASTING
     # ------------------------------------------------------------------
     with tab2:
-        st.subheader("60-Day Temporal Holdout: Baseline vs. ML Comparison")
+        st.subheader("60-Day Temporal Holdout: Baseline vs. ML vs. Auto-Champion")
         st.dataframe(data["model_comp"], use_container_width=True, hide_index=True)
 
         sku_preds = data["test_preds"][data["test_preds"]["sku_id"] == selected_sku_id].sort_values("date")
+        if "champion_model" in sku_preds.columns and not sku_preds.empty:
+            st.info(f"**Auto-Champion Model for {selected_sku_id}:** `{sku_preds['champion_model'].iloc[0]}` (selected via leakage-free validation MAE)")
+
         fig_fc = go.Figure()
+        if {"pred_q50", "pred_q95"}.issubset(sku_preds.columns):
+            fig_fc.add_trace(
+                go.Scatter(
+                    x=sku_preds["date"],
+                    y=sku_preds["pred_q95"],
+                    mode="lines",
+                    line=dict(width=0),
+                    showlegend=False,
+                    hoverinfo="skip",
+                )
+            )
+            fig_fc.add_trace(
+                go.Scatter(
+                    x=sku_preds["date"],
+                    y=sku_preds["pred_q50"],
+                    mode="lines",
+                    line=dict(width=0),
+                    fill="tonexty",
+                    fillcolor="rgba(44, 160, 44, 0.16)",
+                    name="P50–P95 Uncertainty Band",
+                )
+            )
+
         fig_fc.add_trace(go.Scatter(x=sku_preds["date"], y=sku_preds["units_sold"], mode="lines", name="Actual Demand"))
         fig_fc.add_trace(
             go.Scatter(
@@ -270,8 +298,19 @@ def main() -> None:
             )
         )
         fig_fc.add_trace(go.Scatter(x=sku_preds["date"], y=sku_preds["pred_ml"], mode="lines", name="ML (HistGBM)"))
+        if "pred_champion" in sku_preds.columns:
+            fig_fc.add_trace(
+                go.Scatter(
+                    x=sku_preds["date"],
+                    y=sku_preds["pred_champion"],
+                    mode="lines",
+                    name="Auto-Champion",
+                    line=dict(dash="dot", width=2.2),
+                )
+            )
+
         fig_fc.update_layout(
-            title=f"60-Day Forecast vs. Actuals — {selected_label}",
+            title=f"Forecast vs. Actuals & Probabilistic Band — {selected_label}",
             xaxis_title="Date",
             yaxis_title="Daily Units Sold",
         )
@@ -419,6 +458,57 @@ def main() -> None:
             st.markdown(resp["answer"])
             st.caption(f"Intent: `{resp['intent']}` | Mode: `{resp['mode']}`")
             st.dataframe(resp["table"], use_container_width=True, hide_index=True)
+
+    # ------------------------------------------------------------------
+    # TAB 5: BUDGET & MOQ OPTIMIZER (OPERATIONS RESEARCH / MILP)
+    # ------------------------------------------------------------------
+    with tab5:
+        st.subheader("Budget-Constrained & MOQ Replenishment Optimizer (MILP)")
+        st.caption(
+            "Solves a Mixed-Integer Linear Program (`scipy.optimize.milp`) to maximize protected stockout value "
+            "subject to purchasing budget and supplier Minimum Order Quantity (MOQ) constraints."
+        )
+
+        b_col1, b_col2 = st.columns(2)
+        budget_pct = b_col1.slider("Available Purchasing Budget (% of Unconstrained Need)", 40, 100, 75, step=5)
+        moq_val = b_col2.slider("Supplier MOQ (Minimum Order Qty)", 1, 48, 12, step=1)
+
+        opt_res = optimize_budget_constrained_orders(
+            policies_df=policies_df,
+            budget_ratio=budget_pct / 100.0,
+            default_moq=moq_val,
+        )
+
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Budget Cap", f"{opt_res['budget_limit']:,.0f}", delta=f"of {opt_res['unconstrained_budget']:,.0f} ideal")
+        k2.metric("Allocated Spend", f"{opt_res['allocated_budget']:,.0f}", delta=f"{opt_res['budget_utilization_pct']:.1f}% utilized")
+        k3.metric("SKUs Ordered vs. Deferred", f"{opt_res['skus_ordered']} / {opt_res['skus_deferred']}")
+        k4.metric("Protected Stockout Value", f"{opt_res['total_protected_value']:,.0f}")
+
+        alloc_df = opt_res["allocation_df"].copy()
+        alloc_df["abc_class"] = alloc_df["abc_xyz_class"].astype(str).str[0]
+        abc_spend = (
+            alloc_df.groupby("abc_class", as_index=False)[["unconstrained_spend", "optimized_spend"]]
+            .sum()
+            .melt(id_vars="abc_class", var_name="Plan", value_name="Spend")
+        )
+        fig_or = px.bar(
+            abc_spend,
+            x="abc_class",
+            y="Spend",
+            color="Plan",
+            barmode="group",
+            title="Purchasing Capital Allocation by ABC Class",
+        )
+        st.plotly_chart(fig_or, use_container_width=True)
+
+        st.dataframe(alloc_df.drop(columns=["abc_class"]), use_container_width=True, hide_index=True)
+        st.download_button(
+            label="Download Optimized Purchase Order Plan (CSV)",
+            data=alloc_df.drop(columns=["abc_class"]).to_csv(index=False).encode("utf-8"),
+            file_name="smartstock_optimized_orders.csv",
+            mime="text/csv",
+        )
 
 
 if __name__ == "__main__":
