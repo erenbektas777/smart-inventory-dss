@@ -1,0 +1,13 @@
+model,abc_class,n_rows,total_actual,mae,rmse,wape_pct,bias_pct
+Seasonal Naive (Lag-7),A,780,67072.0,103.4756,306.101,120.3349,0.7827
+Seasonal Naive (Lag-7),B,1080,10641.0,11.975,26.6737,121.5393,-3.6369
+Seasonal Naive (Lag-7),C,1140,3723.0,2.7088,5.1174,82.9439,-0.8058
+Moving Average (7-Day),A,780,67072.0,85.3958,220.9531,99.3093,-0.9987
+Moving Average (7-Day),B,1080,10641.0,10.4413,20.2762,105.9729,-2.2608
+Moving Average (7-Day),C,1140,3723.0,2.1573,3.8189,66.0566,-1.3775
+Moving Average (28-Day),A,780,67072.0,80.4225,205.9456,93.5257,-2.0179
+Moving Average (28-Day),B,1080,10641.0,9.9166,19.1912,100.6478,-7.5798
+Moving Average (28-Day),C,1140,3723.0,2.067,3.6369,63.2929,-3.4755
+ML (HistGradientBoosting),A,780,67072.0,72.2488,208.8919,84.0202,-20.9506
+ML (HistGradientBoosting),B,1080,10641.0,10.1818,19.1608,103.3395,-2.665
+ML (HistGradientBoosting),C,1140,3723.0,3.7528,4.6448,114.9115,82.115
