@@ -10,11 +10,13 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.assistant.ops_assistant import answer_operations_question
+from src.data.custom_upload import adapt_uploaded_csv, auto_detect_columns, run_custom_pipeline
 from src.inventory.policy import calculate_safety_stock
 from src.inventory.simulator import simulate_sku_policy
 
 BASE_DIR = Path(__file__).resolve().parent
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
+RAW_DIR = BASE_DIR / "data" / "raw"
 
 st.set_page_config(
     page_title="SmartStock AI — Inventory Decision Support",
@@ -38,12 +40,117 @@ def load_dashboard_data() -> dict[str, pd.DataFrame]:
     }
 
 
+@st.cache_data
+def get_sample_template_csv() -> bytes:
+    """Build a lightweight 5-SKU sample CSV template for users to test custom uploads."""
+    raw_df = pd.read_csv(RAW_DIR / "raw_sales.csv")
+    sample_skus = sorted(raw_df["sku_id"].unique())[:5]
+    sample_df = raw_df[raw_df["sku_id"].isin(sample_skus)].tail(450).copy()
+    return sample_df.to_csv(index=False).encode("utf-8")
+
+
+def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
+    """Render CSV uploader, column mapper, and live pipeline runner in the sidebar."""
+    st.sidebar.download_button(
+        label="Download Sample Template CSV",
+        data=get_sample_template_csv(),
+        file_name="smartstock_sample_template.csv",
+        mime="text/csv",
+        use_container_width=True,
+    )
+
+    uploaded_file = st.sidebar.file_uploader("Upload your sales CSV", type=["csv"])
+    if uploaded_file is not None:
+        try:
+            raw_uploaded = pd.read_csv(uploaded_file)
+        except Exception as exc:
+            st.sidebar.error(f"Could not read CSV file: {exc}")
+            return st.session_state.get("custom_data")
+
+        st.sidebar.caption(f"Loaded {len(raw_uploaded):,} rows × {len(raw_uploaded.columns)} columns")
+        guessed = auto_detect_columns(raw_uploaded)
+        cols = list(raw_uploaded.columns)
+        opt_cols = ["(None)"] + cols
+
+        def _idx(col_list: list[str], target: str | None) -> int:
+            return col_list.index(target) if target in col_list else 0
+
+        date_col = st.sidebar.selectbox("Date Column *", cols, index=_idx(cols, guessed["date"]))
+        sku_col = st.sidebar.selectbox("SKU ID Column *", cols, index=_idx(cols, guessed["sku_id"]))
+        units_col = st.sidebar.selectbox("Units Sold Column *", cols, index=_idx(cols, guessed["units_sold"]))
+        price_col = st.sidebar.selectbox("Unit Price Column *", cols, index=_idx(cols, guessed["unit_price"]))
+
+        with st.sidebar.expander("Optional Columns & IE Defaults", expanded=False):
+            name_col = st.selectbox("SKU Name", opt_cols, index=_idx(opt_cols, guessed["sku_name"]))
+            cat_col = st.selectbox("Category", opt_cols, index=_idx(opt_cols, guessed["category"]))
+            promo_col = st.selectbox("Promo Flag (0/1)", opt_cols, index=_idx(opt_cols, guessed["promo_flag"]))
+            cost_col = st.selectbox("Unit Cost", opt_cols, index=_idx(opt_cols, guessed["unit_cost"]))
+            default_margin = st.slider("Default Gross Margin (%)", 10, 60, 30) / 100.0
+            default_lt = st.slider("Default Lead Time (days)", 1.0, 10.0, 3.0, step=0.5)
+
+        col_map = {
+            "date": date_col,
+            "sku_id": sku_col,
+            "units_sold": units_col,
+            "unit_price": price_col,
+            "sku_name": None if name_col == "(None)" else name_col,
+            "category": None if cat_col == "(None)" else cat_col,
+            "promo_flag": None if promo_col == "(None)" else promo_col,
+            "unit_cost": None if cost_col == "(None)" else cost_col,
+        }
+
+        if st.sidebar.button("Run Live Analysis", type="primary", use_container_width=True):
+            try:
+                with st.spinner("Running ABC-XYZ, ML Forecasting & Monte Carlo Simulation..."):
+                    adapted_sales, adapted_catalog = adapt_uploaded_csv(
+                        raw_uploaded,
+                        col_map=col_map,
+                        default_margin=default_margin,
+                        default_lead_time_mean=default_lt,
+                    )
+                    st.session_state["custom_data"] = run_custom_pipeline(
+                        adapted_sales,
+                        adapted_catalog,
+                        n_simulations=80,
+                    )
+                st.sidebar.success("Live analysis complete!")
+            except ValueError as exc:
+                st.sidebar.error(str(exc))
+            except Exception as exc:
+                st.sidebar.error(f"Pipeline error: {exc}")
+
+    return st.session_state.get("custom_data")
+
+
 def main() -> None:
     """Render the 4-tab SmartStock AI Streamlit application."""
     st.title("SmartStock AI — Demand Forecasting & Inventory Decision Support")
     st.caption("ITU Industrial Engineering Portfolio Project | ML Forecasting + Stochastic (s, S) Optimization + Monte Carlo")
 
-    data = load_dashboard_data()
+    st.sidebar.header("Data Source")
+    data_source = st.sidebar.radio(
+        "Select dataset",
+        ["Built-in Demo Dataset (50 SKUs)", "Upload Custom CSV"],
+        label_visibility="collapsed",
+    )
+
+    if data_source == "Upload Custom CSV":
+        custom_data = _render_custom_upload_sidebar()
+        if custom_data is None:
+            st.info(
+                "Upload any retail sales CSV in the sidebar (or download the sample template), "
+                "map your columns, and click **Run Live Analysis**."
+            )
+            data = load_dashboard_data()
+        else:
+            data = custom_data
+            st.info(
+                f"**Active Custom Dataset:** {data['n_skus']} SKUs | {data['n_days']} calendar days | "
+                f"{data['test_days']}-day temporal holdout | "
+                f"{data['cleaning_report']['clean_rows']:,} cleaned daily records"
+            )
+    else:
+        data = load_dashboard_data()
     policies_df = data["policies"]
     sim_df = data["sim_results"]
     portfolio_df = data["portfolio_summary"]

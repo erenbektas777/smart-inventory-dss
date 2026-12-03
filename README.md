@@ -20,6 +20,10 @@ End-to-end Industrial Engineering & Data Science portfolio project combining **d
   Phase 4: Streamlit Decision Dashboard & AI Operations Assistant [COMPLETE]
 ```
 
+## Features
+- **Bring Your Own CSV (Live Upload & Column Mapping):** Upload any external retail/e-commerce sales CSV via the Streamlit sidebar, auto-map arbitrary column names, set default IE parameters, and run the full Phase 1–3 pipeline live in memory.
+- **4-Tab Decision Dashboard & AI Operations Assistant:** Executive KPIs, ML vs. Baseline forecast plots, live What-If scenario simulator, and bilingual natural-language operations Q&A.
+
 ## Key Verified Results
 
 | Area | Metric | Baseline | SmartStock AI | Impact |
