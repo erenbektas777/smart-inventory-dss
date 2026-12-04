@@ -57,3 +57,16 @@ def evaluate_by_group(
             }
         )
     return pd.DataFrame(records)
+
+
+def compute_quantile_coverage(
+    y_true: np.ndarray | pd.Series,
+    y_upper: np.ndarray | pd.Series,
+) -> float:
+    """Compute empirical percentage of actuals falling at or below an upper quantile bound."""
+    actual = np.asarray(y_true, dtype=float)
+    upper = np.asarray(y_upper, dtype=float)
+    if len(actual) == 0:
+        return 0.0
+    covered = actual <= (upper + 1e-9)
+    return round(float(100.0 * np.mean(covered)), 2)

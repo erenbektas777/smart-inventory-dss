@@ -1,4 +1,4 @@
-"""Production forward recursive demand forecasting and ERP purchase order planning."""
+"""Production forward recursive demand forecasting with calibration, fan charts, and confidence."""
 
 from __future__ import annotations
 
@@ -10,6 +10,26 @@ from src.forecasting.features import create_forecast_features
 from src.forecasting.models import FEATURE_COLUMNS
 
 
+def _assign_confidence(
+    xyz_class: str,
+    wape_pct: float | None,
+    active_days_ratio: float,
+) -> tuple[str, str]:
+    """Assign High / Medium / Low forecast confidence and a concise explanation."""
+    if wape_pct is not None and not np.isnan(wape_pct):
+        if (wape_pct <= 45.0 and active_days_ratio >= 0.70) or (xyz_class == "X" and wape_pct <= 60.0):
+            return "High", "Stable demand & strong backtest accuracy"
+        if wape_pct <= 95.0 and active_days_ratio >= 0.40:
+            return "Medium", "Moderate variability — protected via dynamic Safety Stock"
+        return "Low", "High volatility or intermittent demand — manual review recommended"
+
+    if xyz_class == "X" and active_days_ratio >= 0.70:
+        return "High", "Stable demand pattern"
+    if xyz_class == "Y" and active_days_ratio >= 0.40:
+        return "Medium", "Moderate variability — protected via dynamic Safety Stock"
+    return "Low", "High volatility or intermittent demand — manual review recommended"
+
+
 def forecast_future_horizon(
     panel_df: pd.DataFrame,
     sku_catalog: pd.DataFrame,
@@ -17,9 +37,11 @@ def forecast_future_horizon(
     horizon_days: int = 30,
     promo_plan_flag: int = 0,
     current_stock_map: dict[str, float] | None = None,
+    forecast_summary_df: pd.DataFrame | None = None,
+    test_preds_df: pd.DataFrame | None = None,
     random_state: int = 42,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Refit on 100% of history and recursively forecast the next horizon_days."""
+    """Refit on 100% of history and recursively forecast the next horizon_days with guardrails."""
     featured_df = create_forecast_features(panel_df)
     X_all = featured_df[FEATURE_COLUMNS]
     y_all = featured_df["units_sold"]
@@ -49,7 +71,6 @@ def forecast_future_horizon(
         qm.fit(X_all, y_all)
         quantile_models[f"pred_q{int(round(q * 100))}"] = qm
 
-    # Deterministic SKU & category codes matching create_forecast_features
     panel_sorted = panel_df.copy()
     panel_sorted["date"] = pd.to_datetime(panel_sorted["date"])
     panel_sorted = panel_sorted.sort_values(["sku_id", "date"]).reset_index(drop=True)
@@ -69,11 +90,55 @@ def forecast_future_horizon(
     meta_df["sku_code"] = meta_df["sku_id"].map(sku_map).astype(int)
     meta_df["category_code"] = meta_df["category"].map(cat_map).astype(int)
 
-    # Per-SKU rolling history buffer (at least last 28 days)
-    buffers: dict[str, list[float]] = {
-        str(sku_id): grp["units_sold"].astype(float).tolist()
-        for sku_id, grp in panel_sorted.groupby("sku_id", sort=False)
-    }
+    # Extract per-SKU backtest calibration metrics
+    bias_pct_map: dict[str, float] = {}
+    wape_map: dict[str, float] = {}
+    res_std_map: dict[str, float] = {}
+    if forecast_summary_df is not None and not forecast_summary_df.empty:
+        for _, frow in forecast_summary_df.iterrows():
+            sid = str(frow["sku_id"])
+            if "bias_ml_pct" in frow and pd.notna(frow["bias_ml_pct"]):
+                bias_pct_map[sid] = float(frow["bias_ml_pct"])
+            if "wape_ml_pct" in frow and pd.notna(frow["wape_ml_pct"]):
+                wape_map[sid] = float(frow["wape_ml_pct"])
+            if "residual_std_ml" in frow and pd.notna(frow["residual_std_ml"]):
+                res_std_map[sid] = float(frow["residual_std_ml"])
+
+    # Extract per-SKU Conformal 95th-percentile non-conformity adjustments
+    conformal_adj_map: dict[str, float] = {}
+    if test_preds_df is not None and {"sku_id", "units_sold", "pred_q95"}.issubset(test_preds_df.columns):
+        for sid, grp in test_preds_df.groupby("sku_id", sort=False):
+            excess = np.maximum(0.0, grp["units_sold"].to_numpy(dtype=float) - grp["pred_q95"].to_numpy(dtype=float))
+            if len(excess) > 0:
+                conformal_adj_map[str(sid)] = float(np.quantile(excess, 0.95))
+
+    # Per-SKU rolling history buffer & empirical stats
+    buffers: dict[str, list[float]] = {}
+    recent_28d_means = np.zeros(len(sku_list), dtype=float)
+    hist_max_arr = np.zeros(len(sku_list), dtype=float)
+    sigma_err_arr = np.zeros(len(sku_list), dtype=float)
+    bias_factors = np.ones(len(sku_list), dtype=float)
+    conformal_adjs = np.zeros(len(sku_list), dtype=float)
+    active_ratios: dict[str, float] = {}
+
+    for i, sid in enumerate(sku_list):
+        series = panel_sorted[panel_sorted["sku_id"].astype(str) == sid]["units_sold"].astype(float).tolist()
+        buffers[sid] = series
+        last_28 = series[-28:] if len(series) >= 28 else series
+        last_60 = series[-60:] if len(series) >= 60 else series
+        recent_mean = float(np.mean(last_28)) if last_28 else 0.0
+        hist_std = float(np.std(last_60, ddof=1)) if len(last_60) > 1 else 0.0
+
+        recent_28d_means[i] = recent_mean
+        hist_max_arr[i] = float(np.max(last_60)) if last_60 else 0.0
+        sigma_err_arr[i] = res_std_map.get(sid, hist_std)
+        active_ratios[sid] = float(np.mean(np.array(series) > 0.0)) if series else 0.0
+
+        b_pct = bias_pct_map.get(sid, 0.0)
+        bias_factors[i] = float(np.clip(1.0 / max(0.5, 1.0 + (b_pct / 100.0)), 0.85, 1.25))
+        conformal_adjs[i] = conformal_adj_map.get(sid, 0.0)
+
+    upper_guardrail = np.maximum(hist_max_arr * 1.5, np.maximum(recent_28d_means * 3.0, 1.0))
 
     max_hist_date = panel_sorted["date"].max()
     future_rows: list[pd.DataFrame] = []
@@ -115,10 +180,23 @@ def forecast_future_horizon(
             )
 
         X_step = pd.DataFrame(feat_records)[FEATURE_COLUMNS]
-        p_hat = np.clip(point_model.predict(X_step), a_min=0.0, a_max=None)
-        q50 = np.clip(quantile_models["pred_q50"].predict(X_step), a_min=0.0, a_max=None)
-        q90 = np.maximum(q50, np.clip(quantile_models["pred_q90"].predict(X_step), a_min=0.0, a_max=None))
-        q95 = np.maximum(q90, np.clip(quantile_models["pred_q95"].predict(X_step), a_min=0.0, a_max=None))
+        raw_p_hat = np.clip(point_model.predict(X_step), a_min=0.0, a_max=None)
+
+        # Upgrade #1: Bounded Bias Calibration + Long-Horizon Drift Damping + Guardrail Clip
+        damp_w = min(0.30, 0.006 * (step - 1))
+        calibrated_p = raw_p_hat * bias_factors
+        p_hat = (1.0 - damp_w) * calibrated_p + damp_w * recent_28d_means
+        p_hat = np.clip(p_hat, 0.0, upper_guardrail)
+
+        # Upgrade #2: Conformal-Calibrated Horizon-Widening Fan Chart
+        raw_q50 = np.clip(quantile_models["pred_q50"].predict(X_step), a_min=0.0, a_max=None)
+        raw_q90 = np.clip(quantile_models["pred_q90"].predict(X_step), a_min=0.0, a_max=None)
+        raw_q95 = np.clip(quantile_models["pred_q95"].predict(X_step), a_min=0.0, a_max=None)
+
+        fan_spread = 0.20 * sigma_err_arr * (np.sqrt(float(step)) - 1.0)
+        q50 = np.clip(raw_q50 * bias_factors, 0.0, upper_guardrail)
+        q90 = np.maximum(q50, raw_q90 * bias_factors + 0.65 * conformal_adjs + 0.70 * fan_spread)
+        q95 = np.maximum(np.maximum(q90, p_hat), raw_q95 * bias_factors + conformal_adjs + fan_spread)
 
         for i, sku_id in enumerate(meta_df["sku_id"]):
             buffers[str(sku_id)].append(float(p_hat[i]))
@@ -163,6 +241,8 @@ def forecast_future_horizon(
         ]
     ].merge(agg_future, on="sku_id", how="left")
 
+    sku_to_bias_factor = {sid: float(bias_factors[i]) for i, sid in enumerate(sku_list)}
+
     action_rows: list[dict] = []
     for _, row in plan_df.iterrows():
         sku_id = str(row["sku_id"])
@@ -186,12 +266,24 @@ def forecast_future_horizon(
         else:
             priority = "Healthy"
 
+        xyz_cls = str(row["abc_xyz_class"])[-1] if pd.notna(row["abc_xyz_class"]) else "Z"
+        wape_val = wape_map.get(sku_id)
+        conf_label, conf_reason = _assign_confidence(
+            xyz_class=xyz_cls,
+            wape_pct=wape_val,
+            active_days_ratio=active_ratios.get(sku_id, 0.0),
+        )
+
         action_rows.append(
             {
                 "sku_id": sku_id,
                 "sku_name": row["sku_name"],
                 "category": row["category"],
                 "abc_xyz_class": row["abc_xyz_class"],
+                "forecast_confidence": conf_label,
+                "confidence_reason": conf_reason,
+                "backtest_wape_pct": round(wape_val, 2) if wape_val is not None else np.nan,
+                "bias_calibration_factor": round(sku_to_bias_factor.get(sku_id, 1.0), 2),
                 "current_stock": round(curr_stock, 1),
                 "smart_safety_stock": round(float(row["smart_safety_stock"]), 1),
                 "smart_rop": round(rop, 1),

@@ -13,6 +13,7 @@ from src.assistant.ops_assistant import answer_operations_question
 from src.data.custom_upload import adapt_uploaded_csv, auto_detect_columns, run_custom_pipeline
 from src.forecasting.features import build_complete_daily_panel
 from src.forecasting.future import forecast_future_horizon
+from src.forecasting.metrics import compute_quantile_coverage
 from src.inventory.budget_optimizer import optimize_budget_constrained_orders
 from src.inventory.policy import calculate_safety_stock
 from src.inventory.simulator import simulate_sku_policy
@@ -125,17 +126,20 @@ def load_demo_panel() -> tuple[pd.DataFrame, pd.DataFrame]:
 def _cached_future_forecast(
     data_key: str,
     horizon_days: int,
-    promo_flag: int,
     _panel_df: pd.DataFrame,
     _sku_catalog: pd.DataFrame,
     _policies_df: pd.DataFrame,
+    _forecast_summary_df: pd.DataFrame,
+    _test_preds_df: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     return forecast_future_horizon(
         panel_df=_panel_df,
         sku_catalog=_sku_catalog,
         policies_df=_policies_df,
         horizon_days=horizon_days,
-        promo_plan_flag=promo_flag,
+        promo_plan_flag=0,
+        forecast_summary_df=_forecast_summary_df,
+        test_preds_df=_test_preds_df,
     )
 
 
@@ -467,9 +471,9 @@ def main() -> None:
         st.subheader("Production Forward Forecast & Purchase Order Plan")
         fc1, fc2, fc3 = st.columns([1, 1, 1.2])
         horizon_days = fc1.selectbox("Forecast Horizon (Days)", [14, 30, 60], index=1)
-        promo_plan = fc2.checkbox("Upcoming Promo Campaign", value=False)
+        conf_filter = fc2.selectbox("Confidence Filter", ["All", "High", "Medium", "Low"], index=0)
 
-        if horizon_days == 30 and not promo_plan and "future_daily" in data and "future_action_plan" in data:
+        if horizon_days == 30 and "future_daily" in data and "future_action_plan" in data:
             future_daily = data["future_daily"].copy()
             action_plan = data["future_action_plan"].copy()
         else:
@@ -481,10 +485,11 @@ def main() -> None:
                 future_daily, action_plan = _cached_future_forecast(
                     data_key=data_key,
                     horizon_days=int(horizon_days),
-                    promo_flag=1 if promo_plan else 0,
                     _panel_df=p_df,
                     _sku_catalog=cat_df,
                     _policies_df=policies_df,
+                    _forecast_summary_df=data["forecast_summary"],
+                    _test_preds_df=data["test_preds"],
                 )
                 action_plan = action_plan.copy()
 
@@ -513,8 +518,17 @@ def main() -> None:
         fk1, fk2, fk3, fk4 = st.columns(4)
         fk1.metric(f"Forecasted Demand ({horizon_days}d)", f"{action_plan['horizon_forecast_units'].sum():,.0f} units")
         fk2.metric("Urgent SKUs to Order", f"{int((action_plan['order_priority'] == 'URGENT').sum())} SKUs")
-        fk3.metric("Total Recommended Units", f"{action_plan['recommended_order_qty'].sum():,.0f} units")
+        low_conf_cnt = int((action_plan["forecast_confidence"] == "Low").sum()) if "forecast_confidence" in action_plan.columns else 0
+        fk3.metric("Low-Confidence Alerts", f"{low_conf_cnt} SKUs")
         fk4.metric("Estimated Order Spend", f"{action_plan['estimated_order_cost'].sum():,.0f}")
+
+        if "forecast_confidence" in sel_plan_row.index:
+            wape_txt = f"{sel_plan_row['backtest_wape_pct']:.1f}%" if pd.notna(sel_plan_row.get("backtest_wape_pct")) else "N/A"
+            bias_f_txt = f"{sel_plan_row.get('bias_calibration_factor', 1.0):.2f}x"
+            st.info(
+                f"**{selected_sku_id} Reliability:** `{sel_plan_row['forecast_confidence']} Confidence` | "
+                f"Backtest WAPE: `{wape_txt}` | Bias Calibration: `{bias_f_txt}` — {sel_plan_row.get('confidence_reason', '')}"
+            )
 
         # Seamless History (Last 30d) -> Future Forecast Plot
         hist_sku = data["test_preds"][data["test_preds"]["sku_id"] == selected_sku_id].sort_values("date").tail(30).copy()
@@ -572,19 +586,30 @@ def main() -> None:
         st.plotly_chart(_style_plotly(fig_fut, height=400), use_container_width=True)
 
         st.subheader("Actionable Purchase Order Plan")
+        filtered_ap = (
+            action_plan[action_plan["forecast_confidence"] == conf_filter]
+            if conf_filter != "All" and "forecast_confidence" in action_plan.columns
+            else action_plan
+        )
         display_cols = [
-            "sku_id",
-            "sku_name",
-            "abc_xyz_class",
-            "order_priority",
-            "current_stock",
-            "smart_rop",
-            "horizon_forecast_units",
-            "days_of_supply",
-            "recommended_order_qty",
-            "estimated_order_cost",
+            c
+            for c in [
+                "sku_id",
+                "sku_name",
+                "abc_xyz_class",
+                "forecast_confidence",
+                "bias_calibration_factor",
+                "order_priority",
+                "current_stock",
+                "smart_rop",
+                "horizon_forecast_units",
+                "days_of_supply",
+                "recommended_order_qty",
+                "estimated_order_cost",
+            ]
+            if c in filtered_ap.columns
         ]
-        st.dataframe(action_plan[display_cols], use_container_width=True, hide_index=True)
+        st.dataframe(filtered_ap[display_cols], use_container_width=True, hide_index=True)
         st.download_button(
             label="Download ERP Purchase Order Plan (CSV)",
             data=action_plan.to_csv(index=False).encode("utf-8"),
@@ -598,6 +623,9 @@ def main() -> None:
     with tab2:
         st.subheader("60-Day Temporal Holdout: Baseline vs. ML vs. Auto-Champion")
         st.dataframe(data["model_comp"], use_container_width=True, hide_index=True)
+        if "pred_q95" in data["test_preds"].columns:
+            emp_cov = compute_quantile_coverage(data["test_preds"]["units_sold"], data["test_preds"]["pred_q95"])
+            st.caption(f"Empirical P95 Quantile Coverage on 60-Day Holdout: **{emp_cov:.2f}%** (target ~95%)")
 
         sku_preds = data["test_preds"][data["test_preds"]["sku_id"] == selected_sku_id].sort_values("date")
         if "champion_model" in sku_preds.columns and not sku_preds.empty:

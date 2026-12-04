@@ -28,7 +28,7 @@ End-to-end Industrial Engineering & Data Science portfolio project combining **d
 ```
 
 ## Key Features
-- **Production Forward Forecasting & ERP Order Plan:** Refits ML & Quantile models on 100% of historical data to recursively forecast the next **14, 30, or 60 future days**, compute Days of Supply, flag `URGENT` replenishment items, and export an ERP-ready Purchase Order CSV.
+- **Production Forward Forecasting & ERP Order Plan:** Refits ML & Quantile models on 100% of historical data to recursively forecast the next **14, 30, or 60 future days** with **bounded Bias Calibration, drift damping, Conformal-calibrated widening P50–P95 fan charts, and High/Medium/Low Confidence badges**, computing Days of Supply and exporting an ERP-ready Purchase Order CSV.
 - **Bring Your Own CSV & Real-Data Hygiene:** Upload any external retail/e-commerce sales CSV via the Streamlit sidebar, auto-map arbitrary column names (including optional `current_stock`), automatically filter non-inventory/service rows, and run the full pipeline live in memory.
 - **Probabilistic Quantile Forecasting & Auto-Champion:** Trains `P50/P90/P95` quantile `HistGradientBoosting` models and automatically selects the lowest-MAE champion model per SKU on a leakage-free internal validation window.
 - **Stochastic `(s, S)` Policy & Monte Carlo Validation:** Computes ABC-XYZ tailored Safety Stock (accounting for both demand and lead-time uncertainty) and validates cost & fill-rate gains across 10,000 Common-Random-Numbers simulation trajectories.

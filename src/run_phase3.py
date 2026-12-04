@@ -35,6 +35,7 @@ def run_phase3(
     sku_catalog = pd.read_csv(raw_dir / "sku_catalog.csv")
     abc_xyz_df = pd.read_csv(processed_dir / "abc_xyz_results.csv")
     test_preds_df = pd.read_csv(processed_dir / "phase2_test_predictions.csv")
+    forecast_summary_df = pd.read_csv(processed_dir / "sku_forecast_summary.csv")
 
     # 2. Slice complete daily panel strictly before test window (zero leakage)
     panel_df = build_complete_daily_panel(clean_sales, sku_catalog)
@@ -63,6 +64,8 @@ def run_phase3(
         policies_df=policies_df,
         horizon_days=30,
         promo_plan_flag=0,
+        forecast_summary_df=forecast_summary_df,
+        test_preds_df=test_preds_df,
     )
     future_daily_df.to_csv(processed_dir / "phase4_future_forecast_daily.csv", index=False)
     future_action_plan_df.to_csv(processed_dir / "phase4_future_action_plan.csv", index=False)

@@ -320,6 +320,8 @@ def run_custom_pipeline(
         horizon_days=30,
         promo_plan_flag=0,
         current_stock_map=current_stock_map,
+        forecast_summary_df=forecast_summary,
+        test_preds_df=test_preds,
     )
 
     return {
