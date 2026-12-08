@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import io
+from pathlib import Path
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -75,6 +79,35 @@ def filter_non_inventory_skus(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     drop_mask = code_mask | kw_mask
     removed_count = int(drop_mask.sum())
     return df[~drop_mask].copy(), removed_count
+
+
+def read_csv_resilient(source: Any) -> pd.DataFrame:
+    """Read a CSV file or uploaded stream across common encodings and delimiters."""
+    if isinstance(source, (str, Path)):
+        raw_bytes = Path(source).read_bytes()
+    elif hasattr(source, "getvalue"):
+        raw_bytes = source.getvalue()
+    else:
+        if hasattr(source, "seek"):
+            source.seek(0)
+        raw_bytes = source.read()
+
+    if isinstance(raw_bytes, str):
+        text = raw_bytes
+    else:
+        text = None
+        for enc in ("utf-8-sig", "utf-8", "cp1254", "cp1252", "latin-1"):
+            try:
+                text = raw_bytes.decode(enc)
+                break
+            except UnicodeDecodeError:
+                continue
+        if text is None:
+            text = raw_bytes.decode("latin-1", errors="replace")
+
+    first_line = text.splitlines()[0] if text.splitlines() else ""
+    sep = ";" if first_line.count(";") > first_line.count(",") else ","
+    return pd.read_csv(io.StringIO(text), sep=sep)
 
 
 def auto_detect_columns(df: pd.DataFrame) -> dict[str, str | None]:

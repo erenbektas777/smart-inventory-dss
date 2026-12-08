@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +12,7 @@ import pytest
 from src.data.custom_upload import (
     adapt_uploaded_csv,
     auto_detect_columns,
+    read_csv_resilient,
     run_custom_pipeline,
 )
 from src.validate_external_csv import validate_external_dataset
@@ -136,3 +138,15 @@ def test_validate_external_dataset_passes_all_five_checks(tmp_path: Path) -> Non
     report = validate_external_dataset(csv_path, max_skus=10, n_simulations=20)
     assert report["all_passed"] is True
     assert len(report["checks"]) == 5
+
+
+def test_read_csv_resilient_handles_latin1_and_semicolon_csv() -> None:
+    latin1_bytes = b"Order Date,Product Name,Order Quantity,Unit Price\n2026-01-01,Widget \xa8Pro,4,19.50\n"
+    df_latin1 = read_csv_resilient(io.BytesIO(latin1_bytes))
+    assert len(df_latin1) == 1
+    assert list(df_latin1.columns) == ["Order Date", "Product Name", "Order Quantity", "Unit Price"]
+
+    tr_csv = "Tarih;Ürün;Adet;Fiyat\n2026-01-01;Süt;10;25.0\n".encode("cp1254")
+    df_tr = read_csv_resilient(io.BytesIO(tr_csv))
+    assert len(df_tr) == 1
+    assert list(df_tr.columns) == ["Tarih", "Ürün", "Adet", "Fiyat"]

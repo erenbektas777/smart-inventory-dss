@@ -11,6 +11,7 @@ from src.assistant.ops_assistant import answer_operations_question
 from src.data.custom_upload import (
     adapt_uploaded_csv,
     auto_detect_columns,
+    read_csv_resilient,
     run_custom_pipeline,
 )
 from src.inventory.policy import calculate_safety_stock
@@ -24,7 +25,7 @@ def validate_external_dataset(
 ) -> dict:
     """Run full pipeline + 5 engineering sanity checks on an external sales CSV."""
     csv_path = Path(csv_path)
-    raw_df = pd.read_csv(csv_path)
+    raw_df = read_csv_resilient(csv_path)
     col_map = auto_detect_columns(raw_df)
 
     daily_sales, sku_catalog = adapt_uploaded_csv(

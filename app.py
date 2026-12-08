@@ -10,7 +10,12 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.assistant.ops_assistant import answer_operations_question
-from src.data.custom_upload import adapt_uploaded_csv, auto_detect_columns, run_custom_pipeline
+from src.data.custom_upload import (
+    adapt_uploaded_csv,
+    auto_detect_columns,
+    read_csv_resilient,
+    run_custom_pipeline,
+)
 from src.forecasting.features import build_complete_daily_panel
 from src.forecasting.future import forecast_future_horizon
 from src.forecasting.metrics import compute_quantile_coverage
@@ -252,7 +257,7 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
     uploaded_file = st.sidebar.file_uploader("Upload your sales CSV", type=["csv"])
     if uploaded_file is not None:
         try:
-            raw_uploaded = pd.read_csv(uploaded_file)
+            raw_uploaded = read_csv_resilient(uploaded_file)
         except Exception as exc:
             st.sidebar.error(f"Could not read CSV file: {exc}")
             return st.session_state.get("custom_data")
