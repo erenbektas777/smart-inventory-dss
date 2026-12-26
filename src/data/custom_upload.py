@@ -1,8 +1,9 @@
-"""Custom CSV upload adapter and in-memory end-to-end pipeline."""
+"""Custom CSV/Excel upload adapter, pre-flight inspector, and in-memory pipeline."""
 
 from __future__ import annotations
 
 import io
+import re
 from pathlib import Path
 from typing import Any
 
@@ -30,8 +31,9 @@ from src.inventory.simulator import run_portfolio_simulation
 AUTO_DETECT_PATTERNS: dict[str, tuple[str, ...]] = {
     "date": ("date", "day", "timestamp", "order_date", "tarih"),
     "sku_id": ("sku_id", "sku", "product_id", "stockcode", "item_id", "product", "urun"),
-    "units_sold": ("units_sold", "units", "qty", "quantity", "sales", "demand", "adet"),
+    "units_sold": ("units_sold", "units", "qty", "quantity", "demand", "adet", "sales"),
     "unit_price": ("unit_price", "price", "selling_price", "fiyat"),
+    "total_sales": ("total_sales", "revenue", "amount", "tutar", "ciro", "sales"),
     "sku_name": ("sku_name", "name", "description", "title", "urun_adi"),
     "category": ("category", "dept", "group", "kategori"),
     "promo_flag": ("promo_flag", "promo", "discount", "campaign", "kampanya"),
@@ -67,6 +69,42 @@ NON_INVENTORY_KEYWORDS: tuple[str, ...] = (
     "amazon fee",
     "samples",
 )
+
+
+def parse_numeric_series(series: pd.Series) -> pd.Series:
+    """Parse numeric values with currency symbols and US or Turkish/EU decimal formats."""
+    if pd.api.types.is_numeric_dtype(series):
+        return series.astype(float)
+
+    def _clean_val(val: Any) -> str | float:
+        if pd.isna(val):
+            return np.nan
+        s = str(val).strip()
+        if not s or s.lower() in {"nan", "none", "null", "-", "n/a"}:
+            return np.nan
+        s = re.sub(r"(?i)\b(TRY|USD|EUR|GBP|TL)\b", "", s)
+        s = re.sub(r"[$€£₺%\s]", "", s).strip()
+        if not s:
+            return np.nan
+
+        if "," in s and "." in s:
+            # Determine decimal separator by whichever appears last
+            if s.rfind(",") > s.rfind("."):
+                # Turkish/EU format: 1.250,50 -> 1250.50
+                s = s.replace(".", "").replace(",", ".")
+            else:
+                # US format: 1,250.50 -> 1250.50
+                s = s.replace(",", "")
+        elif "," in s:
+            parts = s.split(",")
+            if len(parts) == 2 and len(parts[1]) in (1, 2):
+                s = s.replace(",", ".")
+            else:
+                s = s.replace(",", "")
+        return s
+
+    cleaned = series.map(_clean_val)
+    return pd.to_numeric(cleaned, errors="coerce")
 
 
 def filter_non_inventory_skus(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
@@ -110,8 +148,19 @@ def read_csv_resilient(source: Any) -> pd.DataFrame:
     return pd.read_csv(io.StringIO(text), sep=sep)
 
 
+def read_tabular_resilient(source: Any, filename: str | None = None) -> pd.DataFrame:
+    """Read either an Excel (.xlsx/.xls) or CSV file/stream resiliently."""
+    name = filename or (getattr(source, "name", None) if not isinstance(source, (str, Path)) else str(source))
+    ext = Path(str(name)).suffix.lower() if name else ""
+    if ext in {".xlsx", ".xls"}:
+        if hasattr(source, "seek"):
+            source.seek(0)
+        return pd.read_excel(source, engine="openpyxl")
+    return read_csv_resilient(source)
+
+
 def auto_detect_columns(df: pd.DataFrame) -> dict[str, str | None]:
-    """Guess column mappings from common retail CSV header names."""
+    """Guess column mappings from common retail CSV/Excel header names."""
     cols = list(df.columns)
     lowered = {col: str(col).strip().lower() for col in cols}
     mapping: dict[str, str | None] = {}
@@ -134,6 +183,21 @@ def auto_detect_columns(df: pd.DataFrame) -> dict[str, str | None]:
     return mapping
 
 
+def estimate_scale_aware_order_cost(
+    daily_sales: pd.DataFrame,
+    sku_catalog: pd.DataFrame | None = None,
+) -> float:
+    """Estimate a realistic fixed_order_cost proportional to median active-day SKU revenue."""
+    if daily_sales.empty or "units_sold" not in daily_sales.columns or "unit_price" not in daily_sales.columns:
+        return 150.0
+    active = daily_sales[daily_sales["units_sold"] > 0]
+    if active.empty:
+        return 150.0
+    revs = (active["units_sold"].astype(float) * active["unit_price"].astype(float)).to_numpy()
+    median_rev = float(np.median(revs))
+    return round(float(np.clip(median_rev * 0.25, 10.0, 500.0)), 2)
+
+
 def adapt_uploaded_csv(
     raw_df: pd.DataFrame,
     col_map: dict[str, str | None],
@@ -145,19 +209,32 @@ def adapt_uploaded_csv(
     default_shelf_life: int = 90,
     max_skus: int = 100,
     exclude_non_inventory: bool = True,
+    min_active_days: int = 10,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Normalize an external retail CSV into raw_sales and sku_catalog DataFrames."""
-    required = ("date", "sku_id", "units_sold", "unit_price")
-    for req in required:
+    """Normalize an external retail CSV/Excel into raw_sales and sku_catalog DataFrames."""
+    for req in ("date", "sku_id", "units_sold"):
         mapped_col = col_map.get(req)
         if not mapped_col or mapped_col not in raw_df.columns:
-            raise ValueError(f"Required column '{req}' is not mapped or missing from uploaded CSV.")
+            raise ValueError(f"Required column '{req}' is not mapped or missing from uploaded file.")
+
+    price_col = col_map.get("unit_price")
+    sales_col = col_map.get("total_sales")
+    has_price = bool(price_col and price_col in raw_df.columns)
+    has_sales = bool(sales_col and sales_col in raw_df.columns)
+    if not has_price and not has_sales:
+        raise ValueError("Map either 'unit_price' or 'total_sales' so unit pricing can be determined.")
 
     df = pd.DataFrame()
     df["date"] = pd.to_datetime(raw_df[col_map["date"]], errors="coerce")
     df["sku_id"] = raw_df[col_map["sku_id"]].astype(str).str.strip()
-    df["units_sold"] = pd.to_numeric(raw_df[col_map["units_sold"]], errors="coerce")
-    df["unit_price"] = pd.to_numeric(raw_df[col_map["unit_price"]], errors="coerce")
+    df["units_sold"] = parse_numeric_series(raw_df[col_map["units_sold"]])
+
+    if has_price:
+        df["unit_price"] = parse_numeric_series(raw_df[price_col])
+    else:
+        total_sales_vals = parse_numeric_series(raw_df[sales_col])
+        pos_units = df["units_sold"].where(df["units_sold"] > 0)
+        df["unit_price"] = (total_sales_vals / pos_units).replace([np.inf, -np.inf], np.nan)
 
     name_col = col_map.get("sku_name")
     df["sku_name"] = (
@@ -173,19 +250,19 @@ def adapt_uploaded_csv(
     )
     promo_col = col_map.get("promo_flag")
     df["promo_flag"] = (
-        pd.to_numeric(raw_df[promo_col], errors="coerce").fillna(0).clip(0, 1).astype(int)
+        parse_numeric_series(raw_df[promo_col]).fillna(0).clip(0, 1).astype(int)
         if promo_col and promo_col in raw_df.columns
         else 0
     )
     cost_col = col_map.get("unit_cost")
     if cost_col and cost_col in raw_df.columns:
-        df["unit_cost"] = pd.to_numeric(raw_df[cost_col], errors="coerce")
+        df["unit_cost"] = parse_numeric_series(raw_df[cost_col])
     else:
         df["unit_cost"] = df["unit_price"] * (1.0 - default_margin)
 
     stock_col = col_map.get("current_stock")
     if stock_col and stock_col in raw_df.columns:
-        df["current_stock"] = pd.to_numeric(raw_df[stock_col], errors="coerce")
+        df["current_stock"] = parse_numeric_series(raw_df[stock_col])
     else:
         df["current_stock"] = np.nan
 
@@ -205,18 +282,6 @@ def adapt_uploaded_csv(
     df["units_sold"] = df["units_sold"].fillna(0.0)
     df["unit_cost"] = df["unit_cost"].fillna(df["unit_price"] * (1.0 - default_margin)).clip(lower=0.01)
 
-    # Cap to top N SKUs by revenue if the uploaded file is huge
-    df["_rev"] = df["units_sold"] * df["unit_price"]
-    if df["sku_id"].nunique() > max_skus:
-        top_skus = (
-            df.groupby("sku_id")["_rev"]
-            .sum()
-            .sort_values(ascending=False)
-            .head(max_skus)
-            .index
-        )
-        df = df[df["sku_id"].isin(top_skus)].copy()
-
     # Aggregate intraday transactions to daily (date, sku_id)
     daily_sales = (
         df.groupby(["date", "sku_id"], as_index=False)
@@ -227,6 +292,33 @@ def adapt_uploaded_csv(
         )
     )
     daily_sales["unit_price"] = daily_sales["unit_price"].round(2)
+
+    # Filter sparse SKUs with very few active days (with graceful fallback)
+    if min_active_days > 1:
+        active_counts = (
+            daily_sales[daily_sales["units_sold"] > 0]
+            .groupby("sku_id")["date"]
+            .nunique()
+        )
+        eligible = active_counts[active_counts >= min_active_days].index
+        if len(eligible) == 0:
+            eligible = active_counts[active_counts >= 2].index
+        if len(eligible) > 0:
+            daily_sales = daily_sales[daily_sales["sku_id"].isin(eligible)].copy()
+            df = df[df["sku_id"].isin(eligible)].copy()
+
+    # Cap to top N SKUs by revenue if the uploaded file is huge
+    if daily_sales["sku_id"].nunique() > max_skus:
+        rev_series = (
+            daily_sales.assign(_rev=daily_sales["units_sold"] * daily_sales["unit_price"])
+            .groupby("sku_id")["_rev"]
+            .sum()
+            .sort_values(ascending=False)
+            .head(max_skus)
+        )
+        top_skus = rev_series.index
+        daily_sales = daily_sales[daily_sales["sku_id"].isin(top_skus)].copy()
+        df = df[df["sku_id"].isin(top_skus)].copy()
 
     sku_catalog = (
         df.sort_values("date")
@@ -247,7 +339,73 @@ def adapt_uploaded_csv(
     sku_catalog["lead_time_std_days"] = float(default_lead_time_std)
     sku_catalog["shelf_life_days"] = int(default_shelf_life)
 
-    return daily_sales, sku_catalog
+    return daily_sales.reset_index(drop=True), sku_catalog.reset_index(drop=True)
+
+
+def inspect_uploaded_data(
+    raw_df: pd.DataFrame,
+    col_map: dict[str, str | None],
+    min_active_days: int = 10,
+) -> dict:
+    """Run a fast pre-flight data health audit on an uploaded CSV/Excel file."""
+    warnings: list[str] = []
+    date_col = col_map.get("date")
+    sku_col = col_map.get("sku_id")
+    units_col = col_map.get("units_sold")
+
+    parsed_dates = pd.to_datetime(raw_df[date_col], errors="coerce") if date_col in raw_df.columns else pd.Series(dtype="datetime64[ns]")
+    valid_dates = parsed_dates.dropna()
+    date_min = valid_dates.min().strftime("%Y-%m-%d") if not valid_dates.empty else "N/A"
+    date_max = valid_dates.max().strftime("%Y-%m-%d") if not valid_dates.empty else "N/A"
+    cal_days = int((valid_dates.max() - valid_dates.min()).days) + 1 if not valid_dates.empty else 0
+
+    parsed_units = parse_numeric_series(raw_df[units_col]) if units_col in raw_df.columns else pd.Series(dtype=float)
+    neg_returns = int((parsed_units < 0).sum()) if not parsed_units.empty else 0
+
+    non_inv_count = 0
+    if sku_col in raw_df.columns:
+        tmp = pd.DataFrame({"sku_id": raw_df[sku_col].astype(str).str.strip()})
+        name_col = col_map.get("sku_name")
+        tmp["sku_name"] = raw_df[name_col].astype(str) if name_col and name_col in raw_df.columns else tmp["sku_id"]
+        _, non_inv_count = filter_non_inventory_skus(tmp)
+        total_skus = int(tmp["sku_id"].nunique())
+    else:
+        total_skus = 0
+
+    eligible_skus = 0
+    sparse_filtered = 0
+    rec_order_cost = 150.0
+    try:
+        adapted_sales, adapted_cat = adapt_uploaded_csv(
+            raw_df, col_map=col_map, min_active_days=min_active_days
+        )
+        eligible_skus = int(adapted_cat["sku_id"].nunique())
+        sparse_filtered = max(0, total_skus - eligible_skus - (1 if non_inv_count > 0 else 0))
+        rec_order_cost = estimate_scale_aware_order_cost(adapted_sales, adapted_cat)
+    except Exception as exc:
+        warnings.append(str(exc))
+
+    if cal_days < 45:
+        warnings.append(f"Date span is only {cal_days} days; at least 45 calendar days are required.")
+    if neg_returns > 0:
+        warnings.append(f"{neg_returns:,} negative return rows will be excluded automatically.")
+    if non_inv_count > 0:
+        warnings.append(f"{non_inv_count:,} non-inventory/service rows (e.g., postage/fees) will be filtered.")
+
+    return {
+        "raw_rows": int(len(raw_df)),
+        "valid_date_rows": int(valid_dates.shape[0]),
+        "date_min": date_min,
+        "date_max": date_max,
+        "calendar_days": cal_days,
+        "total_skus": total_skus,
+        "eligible_skus": eligible_skus,
+        "sparse_skus_filtered": sparse_filtered,
+        "negative_return_rows": neg_returns,
+        "non_inventory_rows": non_inv_count,
+        "recommended_fixed_order_cost": rec_order_cost,
+        "warnings": warnings,
+    }
 
 
 def run_custom_pipeline(
@@ -255,8 +413,9 @@ def run_custom_pipeline(
     sku_catalog: pd.DataFrame,
     test_days: int | None = None,
     n_simulations: int = 80,
+    fixed_order_cost: float | None = None,
 ) -> dict:
-    """Execute Phases 1–3 in memory on an adapted external dataset."""
+    """Execute Phases 1–4 in memory on an adapted external dataset."""
     dates = pd.to_datetime(raw_sales["date"])
     total_days = int((dates.max() - dates.min()).days) + 1
     if total_days < 45:
@@ -269,12 +428,17 @@ def run_custom_pipeline(
         if test_days is not None
         else min(60, max(14, int((total_days - 28) * 0.25)))
     )
+    resolved_order_cost = (
+        float(fixed_order_cost)
+        if fixed_order_cost is not None
+        else estimate_scale_aware_order_cost(raw_sales, sku_catalog)
+    )
 
     # Phase 1: Clean & ABC-XYZ
     clean_sales, cleaning_report = clean_sales_data(raw_sales, sku_catalog)
     abc_xyz_df = compute_abc_xyz(clean_sales)
 
-    # Phase 2: Complete Panel, Features, Baselines vs ML
+    # Phase 2: Complete Panel, Features, Baselines vs ML + Quantiles + Auto-Champion
     panel_df = build_complete_daily_panel(clean_sales, sku_catalog)
     featured_df = create_forecast_features(panel_df)
     train_df, test_df = temporal_train_test_split(featured_df, test_days=resolved_test_days)
@@ -334,7 +498,7 @@ def run_custom_pipeline(
         policies_df=policies_df,
         test_preds_df=test_preds,
         n_simulations=n_simulations,
-        fixed_order_cost=150.0,
+        fixed_order_cost=resolved_order_cost,
         seed=42,
     )
 
@@ -373,6 +537,7 @@ def run_custom_pipeline(
         "future_daily": future_daily,
         "future_action_plan": future_action_plan,
         "cleaning_report": cleaning_report,
+        "fixed_order_cost": resolved_order_cost,
         "test_days": resolved_test_days,
         "n_skus": int(sku_catalog["sku_id"].nunique()),
         "n_days": total_days,

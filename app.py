@@ -13,7 +13,8 @@ from src.assistant.ops_assistant import answer_operations_question
 from src.data.custom_upload import (
     adapt_uploaded_csv,
     auto_detect_columns,
-    read_csv_resilient,
+    inspect_uploaded_data,
+    read_tabular_resilient,
     run_custom_pipeline,
 )
 from src.forecasting.features import build_complete_daily_panel
@@ -244,8 +245,8 @@ def get_sample_template_csv() -> bytes:
     return sample_df.to_csv(index=False).encode("utf-8")
 
 
-def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
-    """Render CSV uploader, column mapper, and live pipeline runner in the sidebar."""
+def _render_custom_upload_sidebar() -> tuple[dict[str, pd.DataFrame] | None, pd.DataFrame | None, dict | None]:
+    """Render CSV/Excel uploader, column mapper, pre-flight inspector, and live runner."""
     st.sidebar.download_button(
         label="Download Sample Template CSV",
         data=get_sample_template_csv(),
@@ -254,18 +255,22 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
         use_container_width=True,
     )
 
-    uploaded_file = st.sidebar.file_uploader("Upload your sales CSV", type=["csv"])
+    uploaded_file = st.sidebar.file_uploader("Upload your sales file (CSV or Excel)", type=["csv", "xlsx"])
+    raw_uploaded: pd.DataFrame | None = None
+    preview: dict | None = None
+
     if uploaded_file is not None:
         try:
-            raw_uploaded = read_csv_resilient(uploaded_file)
+            raw_uploaded = read_tabular_resilient(uploaded_file, filename=uploaded_file.name)
         except Exception as exc:
-            st.sidebar.error(f"Could not read CSV file: {exc}")
-            return st.session_state.get("custom_data")
+            st.sidebar.error(f"Could not read file: {exc}")
+            return st.session_state.get("custom_data"), None, None
 
         st.sidebar.caption(f"Loaded {len(raw_uploaded):,} rows × {len(raw_uploaded.columns)} columns")
         guessed = auto_detect_columns(raw_uploaded)
         cols = list(raw_uploaded.columns)
         opt_cols = ["(None)"] + cols
+        price_cols = ["(Derive from Total Sales)"] + cols
 
         def _idx(col_list: list[str], target: str | None) -> int:
             return col_list.index(target) if target in col_list else 0
@@ -273,14 +278,16 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
         date_col = st.sidebar.selectbox("Date Column *", cols, index=_idx(cols, guessed["date"]))
         sku_col = st.sidebar.selectbox("SKU ID Column *", cols, index=_idx(cols, guessed["sku_id"]))
         units_col = st.sidebar.selectbox("Units Sold Column *", cols, index=_idx(cols, guessed["units_sold"]))
-        price_col = st.sidebar.selectbox("Unit Price Column *", cols, index=_idx(cols, guessed["unit_price"]))
+        price_col = st.sidebar.selectbox("Unit Price Column *", price_cols, index=_idx(price_cols, guessed["unit_price"]))
 
         with st.sidebar.expander("Optional Columns & IE Defaults", expanded=False):
+            sales_col = st.selectbox("Total Sales / Revenue", opt_cols, index=_idx(opt_cols, guessed["total_sales"]))
             name_col = st.selectbox("SKU Name", opt_cols, index=_idx(opt_cols, guessed["sku_name"]))
             cat_col = st.selectbox("Category", opt_cols, index=_idx(opt_cols, guessed["category"]))
             promo_col = st.selectbox("Promo Flag (0/1)", opt_cols, index=_idx(opt_cols, guessed["promo_flag"]))
             cost_col = st.selectbox("Unit Cost", opt_cols, index=_idx(opt_cols, guessed["unit_cost"]))
             stock_col = st.selectbox("Current Stock (On-Hand)", opt_cols, index=_idx(opt_cols, guessed["current_stock"]))
+            min_active_days = st.slider("Min Active Days per SKU", 2, 30, 10)
             default_margin = st.slider("Default Gross Margin (%)", 10, 60, 30) / 100.0
             default_lt = st.slider("Default Lead Time (days)", 1.0, 10.0, 3.0, step=0.5)
 
@@ -288,13 +295,22 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
             "date": date_col,
             "sku_id": sku_col,
             "units_sold": units_col,
-            "unit_price": price_col,
+            "unit_price": None if price_col == "(Derive from Total Sales)" else price_col,
+            "total_sales": None if sales_col == "(None)" else sales_col,
             "sku_name": None if name_col == "(None)" else name_col,
             "category": None if cat_col == "(None)" else cat_col,
             "promo_flag": None if promo_col == "(None)" else promo_col,
             "unit_cost": None if cost_col == "(None)" else cost_col,
             "current_stock": None if stock_col == "(None)" else stock_col,
         }
+
+        preview = inspect_uploaded_data(raw_uploaded, col_map=col_map, min_active_days=min_active_days)
+        custom_order_cost = st.sidebar.number_input(
+            "Fixed Order Cost (Scale-Suggested)",
+            min_value=1.0,
+            value=float(preview["recommended_fixed_order_cost"]),
+            step=10.0,
+        )
 
         if st.sidebar.button("Run Live Analysis", type="primary", use_container_width=True):
             try:
@@ -304,11 +320,13 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
                         col_map=col_map,
                         default_margin=default_margin,
                         default_lead_time_mean=default_lt,
+                        min_active_days=min_active_days,
                     )
                     st.session_state["custom_data"] = run_custom_pipeline(
                         adapted_sales,
                         adapted_catalog,
                         n_simulations=80,
+                        fixed_order_cost=float(custom_order_cost),
                     )
                 st.sidebar.success("Live analysis complete!")
             except ValueError as exc:
@@ -316,7 +334,7 @@ def _render_custom_upload_sidebar() -> dict[str, pd.DataFrame] | None:
             except Exception as exc:
                 st.sidebar.error(f"Pipeline error: {exc}")
 
-    return st.session_state.get("custom_data")
+    return st.session_state.get("custom_data"), raw_uploaded, preview
 
 
 def main() -> None:
@@ -327,22 +345,33 @@ def main() -> None:
     st.sidebar.header("Data Source")
     data_source = st.sidebar.radio(
         "Select dataset",
-        ["Built-in Demo Dataset (50 SKUs)", "Upload Custom CSV"],
+        ["Built-in Demo Dataset (50 SKUs)", "Upload Custom CSV / Excel"],
         label_visibility="collapsed",
     )
 
-    if data_source == "Upload Custom CSV":
-        custom_data = _render_custom_upload_sidebar()
+    if data_source == "Upload Custom CSV / Excel":
+        custom_data, raw_uploaded, preview = _render_custom_upload_sidebar()
+        if raw_uploaded is not None and preview is not None:
+            with st.expander("Pre-Flight Data Health Preview", expanded=(custom_data is None)):
+                p1, p2, p3, p4 = st.columns(4)
+                p1.metric("Raw Rows", f"{preview['raw_rows']:,}")
+                p2.metric("Date Span", f"{preview['calendar_days']} days")
+                p3.metric("Eligible SKUs", f"{preview['eligible_skus']} / {preview['total_skus']}")
+                p4.metric("Suggested Order Cost", f"{preview['recommended_fixed_order_cost']:,.0f}")
+                if preview["warnings"]:
+                    st.warning(" | ".join(preview["warnings"]))
+                st.dataframe(raw_uploaded.head(5), use_container_width=True, hide_index=True)
+
         if custom_data is None:
             st.info(
-                "Upload any retail sales CSV in the sidebar (or download the sample template), "
+                "Upload any retail CSV or Excel (.xlsx) file in the sidebar (or download the sample template), "
                 "map your columns, and click **Run Live Analysis**."
             )
             data = load_dashboard_data()
             data_key = "demo"
         else:
             data = custom_data
-            data_key = f"custom_{data['n_skus']}_{data['n_days']}_{data['cleaning_report']['clean_rows']}"
+            data_key = f"custom_{data['n_skus']}_{data['n_days']}_{data['cleaning_report']['clean_rows']}_{data.get('fixed_order_cost', 150)}"
             st.info(
                 f"**Active Custom Dataset:** {data['n_skus']} SKUs | {data['n_days']} calendar days | "
                 f"{data['test_days']}-day temporal holdout | "
